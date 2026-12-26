@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="寵物無限城-路西法 Luciffar PetCity，貓狗寵物陪伴，九份夜景、大安森林等台灣景點陸續新增，寵物在城裡跑跳飛行。搜尋路西法寵物、寵物無限、無限城寵物，也是同一個網站。">
+<meta name="keywords" content="寵物無限城,路西法寵物,寵物陪伴,線上寵物,貓狗寵物,九份夜景,大安森林,台灣景點,Luciffar PetCity">
+<meta property="og:title" content="寵物無限城-路西法 (by luciffar)">
+<meta property="og:description" content="寵物無限城-路西法 Luciffar PetCity，貓狗寵物陪伴，九份夜景、大安森林等台灣景點陸續新增，寵物在城裡跑跳飛行。搜尋路西法寵物、寵物無限、無限城寵物，也是同一個網站。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luciffar.github.io/pet/">
+<link rel="canonical" href="https://luciffar.github.io/pet/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "寵物無限城是什麼？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "寵物無限城是路西法的貓狗寵物陪伴網站，寵物在九份夜景、大安森林等台灣景點裡跑跳飛行，動作可以自由組合。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "路西法寵物是寵物無限城嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "是同一個網站。搜尋路西法寵物、寵物無限、無限城寵物，都是寵物無限城 Luciffar PetCity。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "之後會有更多寵物和景點嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "會。九份夜景、大安森林等台灣景點陸續新增，之後更新更多寵物陪伴加入寵物無限城，還會追加台詞包。"
+   }
+  }
+ ]
+}
+</script>
+<title>寵物無限城-路西法 (by luciffar)</title>
+<style>
+*{box-sizing:border-box}
+body{background:#000;color:#c0c0c0;font-family:monospace;margin:0;padding:8px;font-size:16px}
+a{color:#0ff}
+button{background:#000;color:#c0c0c0;border:0;font-family:monospace;font-size:16px;padding:4px 6px;cursor:pointer}
+button:hover:not(:disabled){background:#c0c0c0;color:#000}
+#crt{position:absolute;inset:0;z-index:8;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.32) 3px 4px),repeating-linear-gradient(90deg,rgba(255,0,0,.05) 0 1px,rgba(0,255,0,.05) 1px 2px,rgba(0,0,255,.05) 2px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%);animation:crtFlicker .12s infinite alternate}
+#crtBar{position:absolute;left:0;right:0;height:70px;top:-70px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.07),transparent);animation:crtRoll 7s linear infinite}
+@keyframes crtRoll{from{top:-70px}to{top:360px}}
+@keyframes crtFlicker{from{opacity:.92}to{opacity:1}}
+.familybar{position:sticky;top:0;z-index:50;background:rgba(5,6,7,.95);border-bottom:1px solid #f0c040;box-shadow:0 1px 0 rgba(240,192,64,.35);display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 12px;margin:-8px -8px 10px}
+.familybar .home{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.familybar .home img{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid rgba(240,192,64,.55)}
+.familybar .home .zh{color:#fff;font-size:20px;font-weight:bold;letter-spacing:2px}
+.familybar .home .en{color:#00e5ff;font-size:13px;letter-spacing:1px}
+.familybar nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.familybar nav a{color:#fff;text-decoration:none;padding:5px 10px;border:1px solid rgba(0,229,255,.35);border-radius:6px}
+.familybar nav a:hover{color:#00e5ff;border-color:#00e5ff}
+</style></head><body id="top">
+<!-- pet-city v56：舞台GIF畫入灑貓草🌿粒子與台詞泡泡；原 v55：說明區下方新增淡藍框成品GIF展示img/a001.gif與a002.gif並排，修說明舊文案三速切換改背景切換；原 v54：錄GIF期間dt上限25ms修主角背景加速過頭，canvas加willReadFrequently消黃警告；原 v53：註解全部獨立一行，修 v52 殘留 mode/playing/seqs 宣告被註解吃掉；原 v52：2026-12-26 自 ptt-color-v60.html 抽離；v3 修 LED 按鈕被寵物按鈕綁定蓋掉；v2 補搬 LED，九張圖讀 img/ 資料夾 -->
+<!-- v5 家族列：照遊戲廳 brand 結構，白+青，金線，左上 #top 回頂部 -->
+<header class="familybar">
+<a class="home" href="#top" aria-label="寵物無限城 Luciffar PetCity 回到頂部"><img src="img/logo.jpg" alt=""><span><span class="zh">寵物無限城</span><br><span class="en">Luciffar PetCity <span style="color:#8a9">v56</span></span></span></a>
+<nav>
+<a href="https://luciffar.github.io/" target="_blank" rel="noopener">路西法遊戲廳</a>
+<a href="https://luciffar.github.io/ptt" target="_blank" rel="noopener">PTT文字上色</a>
+<a href="https://luciffar.github.io/sub" target="_blank" rel="noopener">字幕接圖</a>
+<a href="https://luciffar.github.io/pic" target="_blank" rel="noopener">批次開圖</a>
+<a href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">路西法智庫</a>
+</nav>
+</header>
+<div id="petBox" style="border:2px solid #0f0;background:#000;position:relative;overflow:hidden;font-family:monospace;color:#0f0">
+<div id="cmdBox" style="padding:6px;background:#050607;border-bottom:2px solid #0f0"><span style="color:#1dff5a">【<span id="petTitle">寵物無限城</span>】寵物陪伴：不能入口寬、出口窄，我們預設範圍直接開最大；寵物最重要的是陪伴。第一彈貓狗，之後更新更多寵物陪伴加入【寵物無限城】，還會追加台詞包，敬請期待！</span><br><button id="ledModeBtn">[標題列LED模式：單色呼吸]</button><button id="ledStopBtn">[標題列LED停止]</button><button id="ledSpeedBtn">[標題列LED速度：慢]</button><br><span style="color:#00e5ff">提示：某些動作可以自由組合，例如：彈跳球＋旋轉、飛行＋彩虹殘影＋分身；移動類「飛行／彈跳球／追滑鼠」三選一。</span><br>
+<button data-a="cat">[換貓]</button><button data-a="dog">[換狗]</button><button data-a="bgcat">[🌃九份夜景]</button><button data-a="bgdog">[🌳大安森林]</button><button data-a="loop">[順序播]</button><button data-a="ping">[來回播]</button><button data-a="pause">[暫停/繼續]</button><br>
+速度 <input type="range" id="spd" min="60" max="600" value="220"><span id="spdV">220</span>毫秒 活動範圍 <input type="range" id="rng" min="0" max="0" value="0"><span id="rngV">600</span>px<br>
+<button data-a="jump">[跳躍]</button><button data-a="fly">[飛行]</button><button data-a="bounce">[彈跳球]</button><button data-a="spin">[旋轉]</button><button data-a="tele">[瞬移]</button>
+<button data-a="big">[變大]</button><button data-a="small">[變小]</button><button data-a="clone">[分身]</button><button data-a="rainbow">[彩虹殘影]</button><button data-a="upside">[倒立走]</button>
+<button data-a="chase">[追滑鼠]</button><button data-a="talk">[點我說話]</button><button data-a="scare">[嚇一跳]</button><button data-a="reset">[回原點]</button><button data-a="wand">[逗貓棒🪶]</button><button data-a="catnip">[灑貓草🌿]</button><button id="crtBtn">[CRT掃描線📺]</button><span id="bgGroup" style="display:none;border:2px solid #ff0;padding:2px 4px;margin-left:4px"><button id="bgModeBtn2" style="color:#f00">[背景切換]</button><button id="myBgBtn" style="color:#c44dff">[我的背景]</button><button id="clearBgBtn" style="color:#ff6ec7">[清除自製背景]</button></span> <!-- v29 黃框包三顆 --> <button id="gifPetBtn" style="color:#0ff">[輸出透明寵物GIF]</button><button id="gifStageBtn" style="color:#ff9ec7">[舞台GIF全畫面]</button><button id="gifTrackBtn" style="color:#ffd700">[舞台GIF追蹤主角]</button><span id="gifMsg" style="color:#9f9"></span> <!-- v27 舞台雙按鈕，只限自製背景 -->
+</div>
+<div id="stage" style="position:relative;overflow:hidden;height:360px;background:#000">
+<div id="bg0" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
+<!-- v47 獨立月亮：遠景圖已修掉月亮，月亮改獨立元素固定位置，避免鏡像接圖複製兩顆 -->
+<!-- v48 月亮改用原圖切下的 moon.png，程式畫的平面圓太假 -->
+<img id="moon" src="img/moon.png" alt="" style="position:absolute;left:62%;top:10px;width:52px;height:52px;filter:drop-shadow(0 0 14px rgba(245,238,200,.55));pointer-events:none">
+<div id="bg1" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
+<div id="bg2" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
+<div id="crt" style="display:none"><div id="crtBar"></div></div><div id="bubble" style="position:absolute;z-index:6;background:#fff;color:#000;padding:4px 8px;display:none"></div>
+<div id="wandCur" style="position:absolute;z-index:7;font-size:34px;display:none;pointer-events:none">🪶</div><div id="dizzy" style="position:absolute;z-index:7;font-size:22px;display:none;pointer-events:none">💫</div><div id="pet" style="z-index:5;width:140px;height:140px;position:absolute;bottom:4px;left:0;background-image:url(img/cat-8frame.png);background-size:560px 280px;image-rendering:pixelated;cursor:pointer;transform-origin:50% 100%"></div></div></div>
+<script>
+// v2 補搬 LED：原版 LED 程式在 PTT 標題列段，petTitle 跟著變色，v1 純抽離漏搬
+// 怎麼測：標題呼吸變色，按模式切四種，按停止停住，按速度變快慢
+(function(){
+var ledModes=['單色呼吸','全彩輪流','彩虹波浪','星光閃爍'];
+var ledMode=0,ledStopped=false,ledSpeeds=[0.5,1,1.8],ledSpeedNames=['慢','中','快'],ledSpeedIdx=0;
+var petName='寵物無限城';
+var el=document.getElementById('petTitle');el.innerHTML='';
+petName.split('').forEach(function(ch){var s=document.createElement('span');s.textContent=ch;s.style.fontWeight='bold';el.appendChild(s);});
+var starPhase=petName.split('').map(function(){return Math.random()*Math.PI*2;});
+function ledTick(t){
+ if(!ledStopped){
+  var sp=ledSpeeds[ledSpeedIdx],spans=el.children;
+  for(var i=0;i<spans.length;i++){
+   var hue,op=1;
+   if(ledMode===0){hue=190;op=0.35+0.65*(0.5+0.5*Math.sin(t/2400*sp*Math.PI*2));}
+   else if(ledMode===1){hue=(t/30*sp)%360;op=0.45+0.55*(0.5+0.5*Math.sin(t/2400*sp*Math.PI*2));}
+   else if(ledMode===2){hue=(t/20*sp+i*32)%360;}
+   else{hue=190;op=0.25+0.75*Math.pow(0.5+0.5*Math.sin(t/700*sp+starPhase[i]),3);}
+   spans[i].style.color='hsl('+hue+',100%,65%)';spans[i].style.opacity=op;
+  }
+ }
+ requestAnimationFrame(ledTick);
+}
+requestAnimationFrame(ledTick);
+document.getElementById('ledModeBtn').onclick=function(){ledMode=(ledMode+1)%ledModes.length;this.textContent='[標題列LED模式：'+ledModes[ledMode]+']';};
+document.getElementById('ledStopBtn').onclick=function(){ledStopped=!ledStopped;this.textContent=ledStopped?'[標題列LED開始]':'[標題列LED停止]';if(ledStopped){for(var i=0;i<el.children.length;i++)el.children[i].style.opacity=1;}};
+document.getElementById('ledSpeedBtn').onclick=function(){ledSpeedIdx=(ledSpeedIdx+1)%ledSpeeds.length;this.textContent='[標題列LED速度：'+ledSpeedNames[ledSpeedIdx]+']';};
+})();
+</script>
+<script>
+// 為什麼這樣改：指令區演出區分開，狗轉身鏡像校正，飛行彈跳球追滑鼠互斥
+// 怎麼測：每顆按鈕按一次有效，再按一次取消，拉桿即時變
+(function(){
+var box=document.getElementById('stage'),pet=document.getElementById('pet'),bub=document.getElementById('bubble');
+// v51 dt計時：為什麼這樣改：主角前進綁時間，怎麼測：寵物會動、活動範圍正常
+var f=0,x=0,y=0,vx=1.4,vy=0,last=0,prevT=0,mode='loop',playing=true,seqs={loop:[0,1,2,3,4,5,6,7],ping:[0,1,2,3,4,5,6,7,6,5,4,3,2,1],blink:[7,7,7,3]};
+var on={},scale=1,rot=0,mx=0,my=0,clones=[],species='cat',target=null,state='',words={cat:['喵','喵嗚','罐罐呢','不要點我','好玩嗎','再點一次試試','我很忙','曬太陽中','抓到你了','今天也要上色喔'],dog:['汪','汪汪','散步呢','不要點我','好玩嗎','再點一次試試','我很乖','搖尾巴中','追到你了','今天也要上色喔']};
+
+// v32 三線背景：為什麼這樣改：貓九份夜景、狗大安森林公園，背景跟寵物位置連動
+// 怎麼測：換貓換狗背景整套切換，寵物左右走三層以不同速度捲，停下背景停
+var bgEls=[document.getElementById('bg0'),document.getElementById('bg1'),document.getElementById('bg2')];
+// v35 精靈圖背景：六張外部圖，CSS 鏡像交替接圖所以不用無縫
+// 為什麼這樣改：file:// 本機開檔時 canvas 畫本機圖會被瀏覽器擋 toDataURL，v33 背景全黑
+// 怎麼改：每層一條 2880 寬的帶子，四格 720 圖交替左右翻轉，捲動時整條位移取餘數
+// 怎麼測：本機雙擊開檔背景要出來，寵物走接縫不跳，換貓九份換狗大安
+// 犯過的錯誤：v33 用 canvas 鏡像拼磚，本機開檔被擋；之後背景鏡像只用 CSS 不用 canvas
+// v37 修：帶子加寬到六格，捲到底右邊不露空
+// v38 修：狗中景刻樹冠更奇怪，已還原原圖
+// v39 修：狗中景整層上推，樹冠直接頂到框外最自然
+// v46 背景可選：bgScene 與 species 拆開，換寵物不換背景，背景按鈕獨立切換
+// 怎麼測：貓按大安森林背景換大安寵物還是貓，狗按九份夜景同理，樹冠上推跟著背景走
+var bgScene='cat';
+var bgFiles={cat:['img/cat-bg-far.png','img/cat-bg-mid.png','img/cat-bg-near.png'],dog:['img/dog-bg-far.png','img/dog-bg-mid.png','img/dog-bg-near.png']};
+var bgStrips=bgEls.map(function(el){
+ var strip=document.createElement('div');
+ strip.style.cssText='position:absolute;left:0;top:0;width:4320px;height:360px';
+ for(var i=0;i<6;i++){
+  var cell=document.createElement('div');
+  cell.style.cssText='position:absolute;top:0;width:720px;height:360px;background-repeat:no-repeat;background-size:720px 360px;left:'+(i*720)+'px'+(i%2?';transform:scaleX(-1)':'');
+  strip.appendChild(cell);
+ }
+ el.appendChild(strip);
+ return strip;
+});
+var bgOff=[0,0,0],bgT=0;
+// v42 CRT 開關：掃描線+RGB光柵+暗角+滾動亮帶+微閃爍，v44 起預設關
+var crtEl=document.getElementById('crt'),crtBtn=document.getElementById('crtBtn');
+crtBtn.onclick=function(){var on=crtEl.style.display!='none';crtEl.style.display=on?'none':'block';
+ crtBtn.style.background=on?'':'#0a0';crtBtn.style.color=on?'':'#000';};
+function setBg(){window.__customBgActive=false;// v29 切回內建保留黃框組，靠我的背景按回來
+ // v47 月亮只在九份夜景出現，切大安自動隱藏
+ document.getElementById('moon').style.display=(bgScene=='cat')?'block':'none';
+ bgFiles[bgScene].forEach(function(file,i){
+  for(var j=0;j<6;j++){
+   var cell=bgStrips[i].children[j];
+   cell.style.backgroundImage='url('+file+')';
+   // v39 狗中景樹冠上緣平切：整層上推 106px 頂出框外，底部池塘被前景蓋住不影響
+   cell.style.backgroundPosition=(bgScene=='dog'&&i==1)?'0 -106px':'0 0';
+   // v20 換回內建還原鏡像與圖塊，重疊2px蓋細線
+   cell.style.transform=(j%2)?'scaleX(-1)':'none';cell.style.width='722px';cell.style.left=(j*720)+'px';cell.style.backgroundSize='722px 360px';bgStrips[i].style.width='4320px';window.__bgPeriod=1440;
+  }
+ });
+}
+setBg();
+
+document.getElementById('rng').oninput=function(){this.dataset.touched=1;};box.onmousemove=function(e){var r=box.getBoundingClientRect();mx=e.clientX-r.left-70;my=box.clientHeight-(e.clientY-r.top)-70;
+var wc=document.getElementById('wandCur');wc.style.display=on.wand?'block':'none';
+wc.style.left=(e.clientX-r.left+8)+'px';wc.style.top=(e.clientY-r.top-30)+'px';};
+function say(){var w=words[species];bub.textContent=w[Math.floor(Math.random()*w.length)];bub.style.display='block';setTimeout(function(){bub.style.display='none';},1500);}
+pet.onclick=function(){say();};
+box.onclick=function(e){if(!on.wand&&!on.catnip)return;var r=box.getBoundingClientRect();
+target={x:e.clientX-r.left-70,y:box.clientHeight-(e.clientY-r.top)-70};state='go';
+if(on.catnip)for(var i=0;i<24;i++){var p=document.createElement('div');p.textContent='🌿';
+p.style.cssText='position:absolute;z-index:4;font-size:18px;left:'+(e.clientX-r.left+(Math.random()*120-60))+'px;top:'+(e.clientY-r.top-40-Math.random()*60)+'px;transition:all 1.2s;pointer-events:none';
+box.appendChild(p);(function(p){requestAnimationFrame(function(){p.style.transform='translateY(70px) rotate(160deg)';p.style.opacity=0;});setTimeout(function(){p.remove();},1300);})(p);}};
+document.querySelectorAll('#petBox button:not(#crtBtn):not(#bgModeBtn2):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(a!='wand'&&a!='catnip'&&a!='bgcat'&&a!='bgdog'){state='';target=null;}
+if(a=='cat'||a=='dog'){species=a;pet.style.backgroundImage='url(img/'+a+'-8frame.png)';clones.forEach(function(c){c.style.backgroundImage=pet.style.backgroundImage;});}
+else if(a=='bgcat'||a=='bgdog'){bgScene=(a=='bgcat'?'cat':'dog');setBg();}
+else if(seqs[a])mode=a;else if(a=='pause')playing=!playing;
+else if(a=='talk')say();else if(a=='scare'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn):not(#bgModeBtn2):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(x){x.style.background='';});vy=9;vx=(Math.random()>.5?6:-6);say();}else if(a=='reset'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn):not(#bgModeBtn2):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(x){x.style.background='';});x=0;y=0;vx=1.4;vy=0;}else if(a=='jump')vy=9;else if(a=='tele'){x=Math.random()*Math.max(0,box.clientWidth-140*scale);y=Math.random()*Math.max(0,360-140*scale);}
+else if(a=='big')scale=Math.min(2,scale+.25);else if(a=='small')scale=Math.max(.4,scale-.25);
+else{on[a]=!on[a];if(on[a]&&['fly','bounce','chase','wand','catnip'].includes(a))['fly','bounce','chase','wand','catnip'].forEach(function(k){if(k!=a){on[k]=false;document.querySelector('[data-a='+k+']').style.background='';}});b.style.background=on[a]?'#0f0':'';
+if(a=='clone'){clones.forEach(function(c){c.remove();});clones=[];
+if(on.clone)for(var i=0;i<4;i++){var c=pet.cloneNode();c.id='';c.style.opacity=.75;box.appendChild(c);clones.push(c);}}}
+};});
+// v54 錄GIF期間dt上限25ms：為什麼這樣改：抓幀拖慢時dt補償把主角與背景一起加速過頭
+// 怎麼測：最高速錄舞台GIF，主角與背景速度跟平時接近，不瞬移；不錄時手感不變
+function tick(t){var dt=Math.min(window.__gifBgBoost?25:100,prevT?t-prevT:16.7);prevT=t;var spd=+document.getElementById('spd').value,rg=+document.getElementById('rng').value;
+document.getElementById('spdV').textContent=spd;document.getElementById('rngV').textContent=rg;
+if(playing&&t-last>spd){last=t;f=(f+1)%seqs[mode].length;var fr=seqs[mode][f];
+pet.style.backgroundPosition=(-(fr%4)*140)+'px '+(-Math.floor(fr/4)*140)+'px';
+clones.forEach(function(c,i){var cf=seqs[mode][(f+i+1)%seqs[mode].length];c.style.backgroundPosition=(-(cf%4)*140)+'px '+(-Math.floor(cf/4)*140)+'px';});}
+if(playing){var mult=(220/spd)*(dt/16.7);var maxX=Math.max(0,box.clientWidth-140*scale),maxY=Math.max(0,360-140*scale-4);
+var rngEl=document.getElementById('rng');if(!rngEl.dataset.touched||+rngEl.value>=+rngEl.max){rngEl.max=maxX;rngEl.value=maxX;rg=maxX;}else rngEl.max=maxX;
+var max=Math.min(rg,maxX);
+if(state=='go'&&target){var dx=target.x-x,dy=Math.max(0,target.y)-y;x+=dx*.12*mult;y+=dy*.12*mult;vx=dx>0?1:-1;
+if(Math.abs(dx)<8&&Math.abs(dy)<8)state=on.catnip?'catnip':'wand';}
+else if(state=='wand'){var d=Math.hypot(mx-x,my-y);
+if(d<150&&Math.random()<.08){x=target.x+(Math.random()*160-80);y=Math.max(0,target.y+(Math.random()*60-20));vx=Math.random()>.5?1:-1;}}
+else if(state=='catnip'){x+=(target.x-x)*.1;y=Math.max(0,target.y)+Math.abs(Math.sin(t/300))*14;}
+else if(on.chase){x+=(mx-x)*.06*mult;y+=(Math.max(0,my)-y)*.06*mult;vx=mx>x?1:-1;}
+else if(on.fly){x+=(vx*2+Math.sin(t/300)*3)*mult;y=maxY/2+Math.sin(t/400)*(maxY/2);pet.style.opacity=1;}
+else if(on.bounce){x+=vx*2.5*mult;y+=vy*mult;vy-=.35*mult;if(y<0){y=0;vy=8;}}
+else{x+=vx*mult;y+=vy*mult;vy-=.5*mult;if(y<0){y=0;vy=0;}pet.style.opacity=1;}
+if(!on.chase){if(x>max||x<0)vx=-vx;}x=Math.max(0,Math.min(max,x));y=Math.max(0,Math.min(maxY,y));if(y>=maxY&&vy>0)vy=-Math.abs(vy);
+if(on.spin)rot+=6*mult;else if(state=='catnip')rot=Math.sin(t/280)*38;else rot=0;
+// v14 自訂寵物原圖朝右，不吃狗的鏡像校正
+var flip=vx<0?-1:1;if(species=='dog'&&!window.__customPet)flip*=-1;var up=on.upside?-1:1;
+pet.style.left=x+'px';pet.style.bottom=(4+y)+'px';
+// v40 背景獨立捲，不綁寵物位置：遠5中12近25 px/秒，20秒換向，換向時以餘弦平滑減速加速
+// v50 錄GIF指定速度遠20中70近110，方向鎖主角反向，主角轉向背景跟著反
+if(window.__gifBgBoost){var sgn=vx>=0?1:-1;bgOff[0]+=20*sgn*mult/60;bgOff[1]+=70*sgn*mult/60;bgOff[2]+=110*sgn*mult/60;}
+else{bgT+=16.7*mult;var bgDir=Math.cos(bgT/20000*Math.PI);bgOff[0]+=5*bgDir*mult/60;bgOff[1]+=12*bgDir*mult/60;bgOff[2]+=25*bgDir*mult/60;}
+var BP=window.__bgPeriod||1440;for(var bi=0;bi<3;bi++){bgStrips[bi].style.transform='translateX('+(-(((bgOff[bi]%BP)+BP)%BP))+'px)';}
+pet.style.transform='scale('+(flip*scale)+','+(up*scale)+') rotate('+rot+'deg)';
+pet.style.filter=on.rainbow?'hue-rotate('+(t/5%360)+'deg) drop-shadow(-18px 0 0 rgba(255,0,255,.6)) drop-shadow(-36px 0 0 rgba(0,255,255,.5))':'';
+clones.forEach(function(c,i){c.style.left=Math.max(0,Math.min(maxX,x-(i+1)*90*flip))+'px';c.style.bottom=(4+Math.max(0,Math.min(maxY,y+Math.sin(t/250+i)*18)))+'px';c.style.transform=pet.style.transform;});
+var dz=document.getElementById('dizzy');dz.style.display=state=='catnip'?'block':'none';
+if(state=='catnip'){dz.style.left=(x+55+Math.cos(t/250)*45)+'px';dz.style.bottom=(130*scale+y+Math.sin(t/250)*14)+'px';
+if(Math.random()<.02){var ht=document.createElement('div');ht.textContent=species=='cat'?'💖':'💢';
+ht.style.cssText='position:absolute;z-index:7;font-size:20px;pointer-events:none;transition:all 1.4s;left:'+(x+60+Math.random()*40)+'px;bottom:'+(140*scale+y)+'px';
+box.appendChild(ht);(function(ht){requestAnimationFrame(function(){ht.style.transform='translateY(-60px)';ht.style.opacity=0;});setTimeout(function(){ht.remove();},1500);})(ht);}}
+bub.style.left=Math.min(box.clientWidth-110,x+90)+'px';bub.style.bottom=Math.min(320,150*scale+y)+'px';}
+requestAnimationFrame(tick);}
+requestAnimationFrame(tick);})();
+</script>
+<!-- v9 寵物創造器前段：大框+按鈕+隨機+複製指令，先四腳類 -->
+<div style="border:2px solid #0ff;margin-top:12px;background:#000;padding:10px 12px;font-family:monospace;line-height:1.7">
+<div style="color:#0ff;font-weight:bold;font-size:20px">【創造你的寵物】</div>
+<div style="color:#fff3a0"><span style="font-size:1.6em;font-weight:bold">①</span> 你想養什麼寵物？自己打，或點右邊按鈕拼，也可以按隨機。</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+<div style="flex:1;min-width:260px">
+<textarea id="petDesc" rows="4" placeholder="例如：橘色虎斑貓，折耳，戴紅領巾" style="width:100%;background:#111;color:#fff;border:1px solid #0ff;font-family:monospace;font-size:18px;padding:8px"></textarea>
+<div>名字（選填）：<input id="petName" placeholder="小橘" style="background:#111;color:#fff;border:1px solid #0ff;font-family:monospace;font-size:16px;padding:4px;width:140px">
+<button id="petClear" style="border:1px solid #888">[清空]</button></div>
+</div>
+<div id="petBtns" style="flex:1;min-width:260px"></div>
+</div>
+<div style="margin-top:8px">
+<button id="petRandom" style="border:1px solid #ff2e88;color:#ff9ec7;font-size:18px">[🎲 隨機組合]</button>
+<button id="petCopy" style="border:1px solid #0f0;color:#9f9;font-size:18px"><span style="font-size:1.6em;font-weight:bold">②</span>[複製指令]</button>
+<a href="https://meta.ai" target="_blank" rel="noopener" style="border:1px solid #0ff;padding:4px 6px;text-decoration:none"><span style="font-size:1.6em;font-weight:bold">③</span>[去 Meta AI 貼上生圖]</a>
+<span id="petMsg" style="color:#ff3"></span>
+</div>
+<div style="color:#ccc;font-size:18px">步驟：<span style="font-size:1.6em;font-weight:bold">①</span>拼形容 → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span> Ctrl+V 貼回來，程式智能判定規格</div>
+<div id="petDrop" style="border:2px dashed #ff2e88;margin-top:8px;padding:14px;text-align:center;color:#ff9ec7;cursor:pointer"><span style="font-size:1.6em;font-weight:bold">④</span> 圖生好了？支援 Ctrl+V 直接貼圖，也可點上傳或拖放，程式智能判定規格（PNG／JPG／WEBP／截圖都可以）</div>
+<div style="color:#f66;font-size:14px">註：只有本站流程產出的 Meta AI 圖才能完整支援，其他圖片效果不佳。</div>
+<input type="file" id="petFile" accept="image/*" style="display:none">
+<div>去背容差 <input type="range" id="petTol" min="30" max="160" value="80"> <span id="petTolVal" style="color:#ff0">80</span> <button id="petTolReset">[回預設]</button> <span style="color:#888">粉紅配件被吃掉就往左拉，洋紅去不乾淨往右拉</span></div> <!-- v46 容差數字+回預設 -->
+<div id="petPrev" style="margin-top:6px"></div>
+<details><summary style="color:#888;cursor:pointer">「看組好的指令」(進階選項高手專用可細部修改新手可略過不看)</summary>
+<textarea id="petPrompt" rows="10" readonly style="width:100%;background:#111;color:#aaa;border:1px solid #555;font-family:monospace;font-size:14px"></textarea></details>
+</div>
+<script>
+(function(){
+var cats=[['種類',['貓','狗','兔子','狐狸','熊貓','刺蝟','老虎','獅子','擬人化獸耳角色']],
+['顏色',['橘色','黑色','白色','灰色','三花','虎斑','奶茶色','粉紅色']],
+['特徵',['折耳','尖耳朵','長毛','短腿','圓滾滾','大眼睛','捲尾巴','腮紅','人的臉長頭髮，不要畫成貓']],
+['配件',['戴紅領巾','戴鈴鐺','戴蝴蝶結','戴墨鏡','戴小皇冠','圍圍巾','背小背包','頭頂小花']]];
+var desc=document.getElementById('petDesc'),box=document.getElementById('petBtns');
+cats.forEach(function(c){
+ var row=document.createElement('div');
+ row.innerHTML='<span style="color:#0ff">'+c[0]+'：</span>';
+ c[1].forEach(function(w){
+  var b=document.createElement('button');b.textContent='['+w+']';b.style.border='1px solid #555';b.style.margin='2px';
+  b.onclick=function(){
+   if(desc.value.indexOf(w)>=0)return;
+   desc.value=desc.value.trim()?desc.value.trim().replace(/，$/,'')+'，'+w:w;
+   upd();
+  };
+  row.appendChild(b);
+ });
+ box.appendChild(row);
+});
+function tpl(d){return '畫一隻【'+d+'】\nQ版大頭短腿，側面全身\n橫排 4 格，4 格全部面朝右，不要轉身、不要正面\n像兔子一樣跳躍前進\n前腳兩隻動作完全一致同步，後腳兩隻動作完全一致同步\n前腳和後腳永遠相反：\n前腳向前伸，後腳向後蹬，身體拉長\n前腳向後收，後腳向前伸，身體縮起\n第1格：前腳向前伸、後腳向後蹬，身體拉長，騰空\n第2格：前腳向後收、後腳向前伸，身體縮起，落地蓄力\n第3格：前腳向前伸、後腳向後蹬，身體拉長，騰空\n第4格：前腳向後收、後腳向前伸，身體縮起，落地蓄力\n同一隻角色，每格大小一致，置中，腳底同一高度\n每格等寬，角色不要跨格\n純洋紅色背景 #FF00FF\n不要陰影、不要文字、不要邊框、不要格線';}
+function upd(){document.getElementById('petPrompt').value=tpl(desc.value.trim()||'在這裡寫你的寵物形容');}
+desc.oninput=upd;upd();
+document.getElementById('petClear').onclick=function(){desc.value='';upd();};
+document.getElementById('petRandom').onclick=function(){
+ var pick=function(a){return a[Math.floor(Math.random()*a.length)];};
+ desc.value=pick(cats[1][1])+pick(cats[0][1])+'，'+pick(cats[2][1])+'，'+pick(cats[3][1]);
+ upd();
+};
+document.getElementById('petCopy').onclick=function(){
+ if(!desc.value.trim()){document.getElementById('petMsg').textContent='先拼一句形容，或按隨機';return;}
+ var t=tpl(desc.value.trim());
+ function done(){document.getElementById('petMsg').textContent='複製好了，去 Meta AI 貼上！';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){var p=document.getElementById('petPrompt');p.value=t;p.select();document.execCommand('copy');done();}
+};
+})();
+</script>
+<div id="toast" style="display:none;position:fixed;top:12px;right:12px;z-index:9999;background:#111;border:2px solid #9f9;color:#fff;padding:10px 14px;font-family:monospace;font-size:17px;max-width:420px;line-height:1.6"></div>
+<script>
+// v40 統一提示框：Ctrl+V不管結果一律顯示，取代自動捲動
+window.__toast=function(msg,color,btns){
+ var t=document.getElementById('toast');
+ t.innerHTML='';t.style.borderColor=color||'#9f9';t.style.display='block';
+ var sp=document.createElement('span');sp.style.color=color||'#9f9';sp.textContent=msg;t.appendChild(sp);
+ clearTimeout(t._timer);
+ if(btns&&btns.length){btns.forEach(function(b){
+   var btn=document.createElement('button');btn.textContent='['+b.label+']';
+   btn.style.cssText='margin-left:8px;font-size:16px;background:#000;color:'+(b.color||'#fff')+';border:1px solid '+(b.color||'#fff')+';cursor:pointer';
+   btn.onclick=function(){t.style.display='none';if(b.fn)b.fn();};
+   t.appendChild(btn);});}
+ else t._timer=setTimeout(function(){t.style.display='none';},4000);
+};
+</script>
+<script>
+// v10 寵物創造器後段：收圖、裁洋紅範圍、切4格、去洋紅底、對齊、進城
+// 怎麼測：上傳4格洋紅底圖，寵物換成新圖在城裡跳；截圖有黑邊也能吃
+(function(){
+var drop=document.getElementById('petDrop'),file=document.getElementById('petFile'),tol=document.getElementById('petTol'),prev=document.getElementById('petPrev');
+// v46
+document.getElementById('petTolReset').onclick=function(){tol.value=80;document.getElementById('petTolVal').textContent='80';};
+var lastImg=null;
+drop.onclick=function(){file.click();};
+file.onchange=function(){if(file.files[0])load(file.files[0]);};
+drop.ondragover=function(e){e.preventDefault();drop.style.background='#33001a';};
+drop.ondragleave=function(){drop.style.background='';};
+drop.ondrop=function(e){e.preventDefault();drop.style.background='';if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);};
+// v40 一律有回應
+document.addEventListener('paste',function(e){
+ var items=(e.clipboardData||{}).items||[],got=false;
+ for(var i=0;i<items.length;i++)if(items[i].type.indexOf('image')===0){load(items[i].getAsFile());got=true;break;}
+ if(!got){var tg=e.target&&e.target.tagName;
+  if(tg!=='TEXTAREA'&&tg!=='INPUT')window.__toast('剪貼簿裡沒有圖片，先去 Meta AI 複製圖再貼。','#ff9');}
+});
+// v47 合併數字顯示+即時重算
+tol.oninput=function(){document.getElementById('petTolVal').textContent=tol.value;if(lastImg)process(lastImg);};
+window.__petLoad=load;
+function load(f){
+ var img=new Image();
+ img.onload=function(){lastImg=img;process(img);};
+ img.src=URL.createObjectURL(f);
+}
+function process(img){
+ var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+ var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+ var d;
+ try{d=x.getImageData(0,0,c.width,c.height);}catch(e){prev.textContent='這張圖讀不到，換一張試試';return;}
+ // 1 裁洋紅範圍：找洋紅像素的外接框
+ var minX=c.width,minY=c.height,maxX=0,maxY=0,found=false,magCount=0;
+ for(var j=0;j<c.height;j++)for(var i=0;i<c.width;i++){
+  var p=(j*c.width+i)*4,r=d.data[p],g=d.data[p+1],b=d.data[p+2];
+  if(r>180&&g<110&&b>180){found=true;magCount++;if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j;}
+ }
+ // v41 真三層先認，免得被切四格當寵物
+ if(window.__isTrueBg&&window.__isTrueBg(img)){window.__tryBg(img);return;}
+ if(!found){if(window.__tryBg&&window.__tryBg(img))return;prev.innerHTML='<span style="color:#f66">這張看不出是寵物還是背景，沒有替換。請用本站流程產出的圖再貼。</span>';window.__toast('看不出是寵物還是背景，沒有替換。請用本站流程產出的圖再貼。','#f66');return;}
+ var W=maxX-minX+1,H=maxY-minY+1,cellW=W/4;
+ // v13 貼圖檢查：洋紅範圍要寬（4格橫排）且洋紅占夠大比例，截圖/亂貼的圖拒絕，不動寵物
+ // v42 原1.4太鬆，橫幅背景2.7會誤判寵物 v47 修註解吃大括號，T未賦值去背全失效
+ if(W/H<3.0||magCount/(W*H)<0.25){
+  if(window.__tryBg&&window.__tryBg(img))return;prev.innerHTML='<span style="color:#f66">這張看不出是寵物還是背景，沒有替換。請用本站流程產出的圖再貼。</span>';window.__toast('看不出是寵物還是背景，沒有替換。請用本站流程產出的圖再貼。','#f66');return;}
+ var T=+tol.value;
+ // 2 切4格、去洋紅底、量每格實際範圍
+ var frames=[];
+ for(var k=0;k<4;k++){
+  var fc=document.createElement('canvas');fc.width=Math.floor(cellW);fc.height=H;
+  var fx=fc.getContext('2d',{willReadFrequently:true});fx.drawImage(c,minX+k*cellW,minY,cellW,H,0,0,fc.width,H);
+  var fd=fx.getImageData(0,0,fc.width,H);
+  var bx0=fc.width,by0=H,bx1=0,by1=0;
+  for(var j2=0;j2<H;j2++)for(var i2=0;i2<fc.width;i2++){
+   var p2=(j2*fc.width+i2)*4,r2=fd.data[p2],g2=fd.data[p2+1],b2=fd.data[p2+2];
+   var dist=Math.sqrt((255-r2)*(255-r2)+g2*g2+(255-b2)*(255-b2));
+   if(dist<T){fd.data[p2+3]=0;}
+   // 邊緣半透明加去粉邊
+   else if(dist<T+60){
+    fd.data[p2+3]=Math.round(255*(dist-T)/60);
+    var m=Math.min(r2,b2);if(r2>m+30&&b2>m+30){fd.data[p2]=Math.round((r2+g2)/2);fd.data[p2+2]=Math.round((b2+g2)/2);}
+   }
+   if(fd.data[p2+3]>20){if(i2<bx0)bx0=i2;if(i2>bx1)bx1=i2;if(j2<by0)by0=j2;if(j2>by1)by1=j2;}
+  }
+  fx.putImageData(fd,0,0);
+  frames.push({c:fc,x:bx0,y:by0,w:Math.max(1,bx1-bx0+1),h:Math.max(1,by1-by0+1)});
+ }
+ // 3 對齊：統一高度、腳底對齊、置中，拼成 4x2 精靈圖套現有動畫
+ var maxH=Math.max.apply(null,frames.map(function(f){return f.h;}));
+ var maxW=Math.max.apply(null,frames.map(function(f){return f.w;}));
+ var sheet=document.createElement('canvas');sheet.width=560;sheet.height=280;
+ var sx=sheet.getContext('2d',{willReadFrequently:true});
+ frames.forEach(function(f,k){
+  // v12 寬高一起算，寬的格不再溢出漏隔壁格邊
+  var s=Math.min(126/maxH,132/maxW),dw=f.w*s,dh=f.h*s;
+  for(var row=0;row<2;row++)sx.drawImage(f.c,f.x,f.y,f.w,f.h,k*140+(140-dw)/2,row*140+(134-dh),dw,dh);
+ });
+ var url=sheet.toDataURL('image/png');
+ var pet=document.getElementById('pet');
+ pet.style.backgroundImage='url('+url+')';
+ pet.style.backgroundSize='560px 280px';
+ pet.style.imageRendering='auto';
+ window.__customPet=true;
+ var nm=document.getElementById('petName').value.trim();
+ prev.innerHTML='<span style="color:#9f9">'+(nm?nm:'你的寵物')+'進城了！往上看，動作按鈕照用。換一張圖就再拖進來。</span><br>';
+ var im=document.createElement('img');im.src=url;im.style.cssText='width:280px;background:repeating-conic-gradient(#333 0 25%,#111 0 50%) 0 0/20px 20px';
+ prev.appendChild(im);
+ window.__toast('寵物進城了！往上看舞台。','#9f9');
+}
+})();
+</script>
+<!-- v18 自訂背景黃色框：三等份分帶指令、智能判定切線、三層視差 -->
+<div style="border:2px solid #ff0;margin-top:12px;background:#000;padding:10px 12px;font-family:monospace;line-height:1.7">
+<div style="color:#ff0;font-weight:bold;font-size:20px">【創造你的背景】</div>
+<div style="color:#fff3a0"><span style="font-size:1.6em;font-weight:bold">①</span> 你想去哪個景點？自己打，或點按鈕選。</div>
+<div style="color:#7dd3fc;font-size:18px">不只台灣，世界景點也可以自己打，例如：自由女神像＋周邊、巴黎鐵塔＋塞納河。幻想世界也可以，例如：天空之城、魔法森林、海底王國、未來都市。</div>
+<textarea id="bgDesc" rows="2" placeholder="例如：九份夜景，紅燈籠老街" style="width:100%;background:#111;color:#fff;border:1px solid #ff0;font-family:monospace;font-size:18px;padding:8px"></textarea>
+<div id="bgBtns"></div>
+<div style="margin-top:8px">
+<button id="bgRandom" style="border:1px solid #ff0;color:#ff9;font-size:18px">[🎲 隨機景點]</button>
+<button id="bgCopyTrue" style="border:1px solid #c44dff;color:#e0aaff;font-size:18px"><span style="font-size:1.6em;font-weight:bold">②</span>[複製指令]</button>
+<a href="https://meta.ai" target="_blank" rel="noopener" style="border:1px solid #ff0;padding:4px 6px;text-decoration:none;color:#ff0"><span style="font-size:1.6em;font-weight:bold">③</span>[去 Meta AI 貼上生圖]</a>
+<span id="bgMsg" style="color:#ff3"></span>
+</div>
+<div style="color:#ccc;font-size:18px">步驟：<span style="font-size:1.6em;font-weight:bold">①</span>選景點 → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span> Ctrl+V 貼回來，程式智能判定是寵物還是背景</div>
+<div id="bgDrop" style="border:2px dashed #ff0;margin-top:8px;padding:14px;text-align:center;color:#ff9;cursor:pointer"><span style="font-size:1.6em;font-weight:bold">④</span> 背景圖生好了？支援 Ctrl+V 直接貼圖，也可點上傳或拖放，程式智能判定切線分三層</div>
+<div style="color:#f66;font-size:14px">註：只有本站流程產出的 Meta AI 圖才能完整支援，其他圖片效果不佳。換回內建背景按上面的九份夜景／大安森林按鈕。</div>
+<input type="file" id="bgFile" accept="image/*" style="display:none">
+<div id="bgPrev" style="margin-top:6px"></div><button id="bgModeBtn" style="display:none;border:1px solid #ff0;color:#f00;font-size:18px;margin-top:6px">[背景切換]</button>
+<details><summary style="color:#888;cursor:pointer">「看組好的指令」(進階選項高手專用可細部修改新手可略過不看)</summary>
+<div id="bgAdv" style="color:#ccc;font-size:16px;margin:6px 0">
+<div>方向：<button id="bgOrient" style="border:1px solid #ff0;color:#ff9">[橫幅]</button></div>
+<div>景色：<span data-adv="水面倒影,天空之鏡,雨後彩虹,櫻花季,夜景燈火,夕陽,雲海"></span></div>
+<div>光影：<span data-adv="光線追蹤,全域光照,體積光,丁達爾效應,逆光,電影級打光,霓虹光暈"></span></div>
+<div>畫質氛圍：<span data-adv="8K超高細節,HDR,超採樣抗鋸齒,景深散景,微距細節,薄霧,粒子光點,雨絲,飄雪,落櫻,螢火蟲"></span></div>
+</div> <!-- v45 進階選項藏摺疊區 -->
+<textarea id="bgPrompt" rows="9" readonly style="width:100%;background:#111;color:#aaa;border:1px solid #555;font-family:monospace;font-size:14px"></textarea></details>
+</div>
+<script>
+(function(){
+// v25 全台100景點隨機池
+var spots=["九份夜景，紅燈籠老街", "大安森林公園，白天大樹草地", "淡水老街，夕陽河岸", "阿里山，雲海日出", "日月潭，湖光山色", "墾丁，海邊沙灘", "台北101，夜景街道", "櫻花公園，粉紅櫻花樹", "野柳，女王頭海蝕奇岩", "十分瀑布，山林瀑布", "平溪老街，天燈鐵道", "基隆廟口，夜市燈火", "陽明山，花季山坡", "北投溫泉，溪谷湯屋", "貓空，茶園纜車", "漁人碼頭，情人橋夕陽", "宜蘭龜山島，海景", "礁溪溫泉，湯屋街道", "羅東夜市，小吃燈火", "太平山，雲海森林", "桃園大溪老街，牌樓街道", "石門水庫，湖光山色", "新竹城隍廟，廟口小吃", "內灣老街，鐵道山城", "苗栗龍騰斷橋，紅磚拱橋", "南庄老街，山城街道", "台中逢甲夜市，熱鬧燈火", "彩虹眷村，彩繪牆面", "高美濕地，風車夕陽", "清境農場，草原綿羊", "武嶺，高山雲海", "溪頭，竹林步道", "鹿港老街，紅磚街道", "埔里，酒廠小鎮", "彰化扇形車庫，火車庫", "八卦山，大佛山景", "雲林劍湖山，樂園摩天輪", "北港朝天宮，廟宇街道", "嘉義故宮南院，湖畔建築", "奮起湖，老街鐵道", "台南安平古堡，古堡海景", "赤崁樓，古蹟庭園", "神農街，燈籠老街", "奇美博物館，歐式建築湖景", "高雄旗津燈塔，海港燈塔", "愛河，河岸夜景", "佛光山，佛陀紀念館", "駁二特區，倉庫藝術區", "屏東海生館，海底世界入口", "鵝鑾鼻燈塔，草原燈塔", "小琉球，海龜海灘", "花蓮太魯閣，峽谷溪流", "清水斷崖，山海絕壁", "七星潭，礫石海灣", "東大門夜市，燈火小吃", "台東三仙台，跨海拱橋", "伯朗大道，稻田大樹", "知本溫泉，溪谷湯屋", "綠島燈塔，海島燈塔", "蘭嶼，飛魚海島", "澎湖跨海大橋，海上長橋", "澎湖雙心石滬，海上石滬", "金門莒光樓，城樓湖景", "金門翟山坑道，戰地坑道", "馬祖藍眼淚，夜晚發光海面", "馬祖芹壁村，石屋海景", "新北耶誕城，燈飾廣場", "深坑老街，豆腐街道", "三峽老街，紅磚拱廊", "鶯歌，陶瓷老街", "烏來瀑布，山林瀑布", "金山老街，廟口街道", "桃園慈湖，湖畔陵寢", "拉拉山，神木森林", "新竹司馬庫斯，部落山景", "苗栗勝興車站，鐵道山城", "台中宮原眼科，復古建築", "東海大學，路思義教堂草地", "南投妖怪村，山林商店街", "日月潭纜車，湖上纜車", "彰化王功漁港，燈塔海港", "雲林西螺大橋，紅色大橋", "嘉義阿里山小火車，森林鐵道", "台南四草綠色隧道，紅樹林水道", "高雄蓮池潭，龍虎塔湖景", "屏東勝利星村，日式眷村", "恆春古城，城門街道", "花蓮雲山水，湖畔落羽松", "台東鹿野高台，熱氣球草原", "宜蘭冬山河，親水河岸", "基隆正濱漁港，彩色屋海港", "台北西門町，霓虹街道", "台北故宮博物院，宮殿建築", "新北八里左岸，河岸自行車道", "桃園機場觀景台，飛機跑道", "新竹南寮漁港，彩虹橋海港", "苗栗通霄神社，山丘神社", "台中大甲鎮瀾宮，媽祖廟街道", "南投合歡山，高山公路", "嘉義布袋高跟鞋教堂，海邊教堂", "台南漁光島，沙灘夕陽", "高雄西子灣，海堤夕陽", "屏東枋寮漁港，漁船海港"];
+var desc=document.getElementById('bgDesc'),btns=document.getElementById('bgBtns');
+spots.slice(0,8).forEach(function(w){var b=document.createElement('button');b.textContent='['+w.split('，')[0]+']';b.style.border='1px solid #555';b.style.margin='2px';b.onclick=function(){desc.value=w;upd();};btns.appendChild(b);});
+// v44 方向 v45 進階詞
+var orient='橫幅',extras=[];
+document.querySelectorAll('#bgAdv [data-adv]').forEach(function(sp){sp.getAttribute('data-adv').split(',').forEach(function(w){
+ var b=document.createElement('button');b.textContent='['+w+']';b.style.margin='2px';b.style.color='#888';
+ b.onclick=function(){var i=extras.indexOf(w);if(i>=0){extras.splice(i,1);b.style.color='#888';b.style.borderColor='';}
+  else{extras.push(w);b.style.color='#ff0';b.style.border='1px solid #ff0';}upd();};
+ sp.appendChild(b);});});
+function upd(){document.getElementById('bgPrompt').value=tplTrue(desc.value.trim()||'在這裡寫景點');}
+desc.oninput=upd;upd();
+var bag=[],mods=['夜景','夕陽','清晨雲海','櫻花季','雨後彩虹','黃昏燈火','晴空萬里','薄霧山嵐'];
+// v25 抽牌不重複+隨機時間天氣
+document.getElementById('bgRandom').onclick=function(){if(!bag.length){bag=spots.slice();for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t;}}var w=bag.pop();if(Math.random()<0.5){var m=mods[Math.floor(Math.random()*mods.length)];if(w.indexOf(m)<0)w=w+'，'+m;}desc.value=w;upd();};
+function tplTrue(d){return '畫一張'+orient+'圖，垂直分成三列，每列都是橫幅寬景，Q版插畫風，'+d+(extras.length?'，'+extras.join('，'):'')+'\n正面平視圖，像橫版捲軸遊戲的背景\n不要透視、不要消失點、不要俯視\n建築正面朝向觀眾，只看得到正面，看不到側牆和屋頂面\n道路水平延伸，不要斜向遠方\n第1列遠景：天空只佔上三分之一，遠景主體在列的中間，畫滿整列\n第2列中景：景點主體建築和樹木完整呈現，屋頂樹頂不要被切掉，建築上方和兩旁是純洋紅色 #FF00FF，不要桃紅不要粉紅，底部齊平列的下緣\n第3列近景：地面道路、欄杆、盆栽路燈，底部齊平列的下緣，上方是純洋紅色 #FF00FF，不要桃紅不要粉紅\n三列同一個畫風同一組顏色，不要文字不要人物不要邊框';}
+document.getElementById('bgOrient').onclick=function(){orient=(orient=='橫幅'?'直式':'橫幅');this.textContent='['+orient+']';upd();};
+// v38 修：原本錯插寵物區腳本讀錯欄位，搬回背景區
+document.getElementById('bgCopyTrue').onclick=function(){
+ if(!desc.value.trim()){document.getElementById('bgMsg').textContent='先選一個景點，或按隨機';return;}
+ var t=tplTrue(desc.value.trim());
+ document.getElementById('bgPrompt').value=t;
+ function done(){document.getElementById('bgMsg').textContent='指令複製好了（'+orient+'），去 Meta AI 貼上！';}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){fb();});else fb();
+ function fb(){var p=document.getElementById('bgPrompt');p.value=t;p.select();document.execCommand('copy');done();}
+};
+var drop=document.getElementById('bgDrop'),file=document.getElementById('bgFile');
+drop.onclick=function(){file.click();};
+file.onchange=function(){if(file.files[0]&&window.__petLoad)window.__petLoad(file.files[0]);};
+drop.ondragover=function(e){e.preventDefault();drop.style.background='#333300';};
+drop.ondragleave=function(){drop.style.background='';};
+drop.ondrop=function(e){e.preventDefault();drop.style.background='';if(e.dataTransfer.files[0]&&window.__petLoad)window.__petLoad(e.dataTransfer.files[0]);};
+// v26 自訂背景預設整張不切，三速切換才切三帶；內建兩張不經過這裡
+// v35 真三速：整張/三速/真三速三模式，整張圖與真三層圖各存一份
+var customImg=null,trueImg=null,customMode='whole';
+function setCells(layer,url,tileW,period){
+ var cells=document.getElementById('bg'+layer).firstChild.children;
+ cells[0].parentNode.style.width=(period*6)+'px';window.__bgPeriod=period;
+ for(var k=0;k<cells.length;k++){cells[k].style.backgroundImage=url?'url('+url+')':'none';cells[k].style.backgroundPosition='0 0';cells[k].style.transform='none';cells[k].style.width=(tileW+2)+'px';cells[k].style.left=(k*tileW)+'px';cells[k].style.backgroundSize=(tileW+2)+'px 360px';}
+}
+function applyWhole(img){
+ var W=img.naturalWidth,H=img.naturalHeight;
+ var tw=Math.max(480,Math.min(1080,Math.round(360*W/H)));
+ var bc=document.createElement('canvas');bc.width=tw*2;bc.height=360;
+ var bx=bc.getContext('2d',{willReadFrequently:true});
+ bx.drawImage(img,0,0,W,H,0,0,tw,360);
+ bx.save();bx.translate(tw*2,0);bx.scale(-1,1);bx.drawImage(img,0,0,W,H,0,0,tw,360);bx.restore();
+ var url=bc.toDataURL('image/png');
+ setCells(0,null,tw*2,tw*2);setCells(1,url,tw*2,tw*2);setCells(2,null,tw*2,tw*2);
+}
+function applyThree(img){
+ var W=img.naturalWidth,H=img.naturalHeight;
+ var aw=560,ah=Math.round(560*H/W);
+ var c=document.createElement('canvas');c.width=aw;c.height=ah;
+ var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,aw,ah);
+ var cuts=[0,1/3,2/3,1];
+ try{
+  var d=x.getImageData(0,0,aw,ah).data,diff=[];
+  for(var j=0;j<ah-1;j++){var s=0;for(var i=0;i<aw;i+=2){var p=(j*aw+i)*4,q=p+aw*4;s+=Math.abs(d[p]-d[q])+Math.abs(d[p+1]-d[q+1])+Math.abs(d[p+2]-d[q+2]);}diff.push(s/(aw/2)/3);}
+  function seam(lo,hi){var a=Math.floor(lo*ah),b=Math.floor(hi*ah),bi=a;for(var j=a;j<b;j++)if(diff[j]>diff[bi])bi=j;return{y:bi,v:diff[bi]};}
+  var s1=seam(0.18,0.58),s2=seam(0.58,0.88);
+  var sorted=diff.slice().sort(function(a,b){return a-b;}),med=sorted[Math.floor(sorted.length/2)];
+  if(s1.v>=Math.max(18,med*4)&&s2.v>=Math.max(18,med*4))cuts=[0,(s1.y+1)/ah,(s2.y+1)/ah,1];
+ }catch(e){}
+ for(var layer=0;layer<3;layer++){
+  var bc=document.createElement('canvas');bc.width=2880;bc.height=360;
+  var bx=bc.getContext('2d',{willReadFrequently:true});
+  var destY=cuts[layer]*360,destH=(cuts[layer+1]-cuts[layer])*360;
+  var bandH=(cuts[layer+1]-cuts[layer])*H,cropH=Math.min(bandH,W*destH/1440);
+  var align=[0.5,1,0][layer];
+  var cropY=cuts[layer]*H+(bandH-cropH)*align;
+  bx.drawImage(img,0,cropY,W,cropH,0,destY,1440,destH);
+  bx.save();bx.translate(2880,0);bx.scale(-1,1);
+  bx.drawImage(img,0,cropY,W,cropH,0,destY,1440,destH);
+  bx.restore();
+  setCells(layer,bc.toDataURL('image/png'),2880,2880);
+ }
+ return cuts;
+}
+
+// v36 修切線判定：門檻90%太嚴（鹿港中景列洋紅約85%）改75%+前段低洋紅確認
+function detectTrue(img){
+ var W=img.naturalWidth,H=img.naturalHeight;
+ // v42 橫幅三列也算真三層，原本只收直式
+ if(H/W<0.35||H/W>2.2)return null;
+ var aw=320,ah=Math.round(320*H/W),c=document.createElement('canvas');c.width=aw;c.height=ah;
+ var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,aw,ah);
+ try{var d=x.getImageData(0,0,aw,ah).data,row=[];
+  for(var j=0;j<ah;j++){var m=0;
+   for(var i=0;i<aw;i++){var p=(j*aw+i)*4;
+    // v43 純洋紅紅藍接近，舊條件r-b>40寫反 // v39 桃紅也算洋紅，AI常畫偏
+    if(d[p]>140&&d[p+1]<100&&d[p+2]>60&&d[p]-d[p+1]>80&&d[p+2]-d[p+1]>40)m++;}
+   row.push(m/aw);}
+  function find(lo,hi){for(var j=Math.floor(lo*ah);j<Math.floor(hi*ah);j++){
+    if(row[j]>0.75){var prev=0;for(var k=1;k<=5;k++)prev+=row[j-k]||0;
+     if(prev/5<0.3)return j/ah;}}return null;}
+  var s1=find(0.2,0.5),s2=find(0.5,0.85);
+  if(s1&&s2)return [0,s1,s2,1];
+ }catch(e){}
+ return null;
+}
+// v41 寵物判定前先認背景
+window.__isTrueBg=detectTrue;
+function applyTrue(img){
+ var W=img.naturalWidth,H=img.naturalHeight,b=detectTrue(img)||[0,1/3,2/3,1];
+ // 遠景：裁掉上段天空，主體提高，拉滿整層，鏡像接圖
+ var bc=document.createElement('canvas');bc.width=2880;bc.height=360;
+ var bx=bc.getContext('2d',{willReadFrequently:true}),farTop=b[0]*H+(b[1]-b[0])*H*0.23;
+ bx.drawImage(img,0,farTop,W,b[1]*H-farTop,0,0,1440,360);
+ bx.save();bx.translate(2880,0);bx.scale(-1,1);
+ bx.drawImage(img,0,farTop,W,b[1]*H-farTop,0,0,1440,360);bx.restore();
+ setCells(0,bc.toDataURL('image/png'),2880,2880);
+ // 中景430/近景300 等比換算到360高
+ var targets=[0,242,169];
+ for(var layer=1;layer<3;layer++){
+  var y0=Math.round(b[layer]*H),y1=Math.round(b[layer+1]*H);
+  var rc=document.createElement('canvas');rc.width=W;rc.height=y1-y0;
+  var rx=rc.getContext('2d',{willReadFrequently:true});rx.drawImage(img,0,y0,W,y1-y0,0,0,W,y1-y0);
+  var id=rx.getImageData(0,0,W,y1-y0),d=id.data;
+  for(var p=0;p<d.length;p+=4){var score=Math.min(d[p],d[p+2])-d[p+1];
+   if(d[p]>140&&d[p+1]<100&&d[p+2]>60&&d[p]-d[p+1]>80)
+    // v39 桃紅底也去乾淨
+    d[p+3]=Math.max(0,Math.min(255,255-(score-20)*6));
+   // despill 去粉紅毛邊
+   else d[p+3]=Math.max(0,Math.min(255,255-(score-40)*4));}
+  rx.putImageData(id,0,0);
+  // 裁洋紅空區：第一列不透明>5%
+  var top=0;
+  for(var j=0;j<rc.height;j++){var cnt=0;
+   for(var i=0;i<W;i+=4)if(d[(j*W+i)*4+3]>128)cnt++;
+   if(cnt/(W/4)>0.05){top=j;break;}}
+  var ch=rc.height-top,scale=targets[layer]/ch;
+  // 圖塊寬整除週期，鏡像平鋪無縫
+  var k=Math.max(1,Math.round(1440/(W*scale))),tw=1440/k,th=ch*tw/W;
+  var lc=document.createElement('canvas');lc.width=2880;lc.height=360;
+  var lx=lc.getContext('2d',{willReadFrequently:true});
+  for(var t=0;t<k*2;t++){lx.save();
+   if(t%2){lx.translate((t+1)*tw,0);lx.scale(-1,1);lx.drawImage(rc,0,top,W,ch,0,360-th,tw,th);}
+   else lx.drawImage(rc,0,top,W,ch,t*tw,360-th,tw,th);
+   lx.restore();}
+  setCells(layer,lc.toDataURL('image/png'),2880,2880);
+ }
+ return b;
+}
+function applyCustom(){
+ // v45 單圖也能兩模式
+ if(!customImg&&!trueImg)return;
+ window.__customBgActive=true;
+ document.getElementById('moon').style.display='none';
+ var btn=document.getElementById('bgModeBtn'),btn2=document.getElementById('bgModeBtn2');
+ // v29 黃框組出現
+ btn.style.display='inline-block';document.getElementById('bgGroup').style.display='inline-block';
+ btn.style.color=btn2.style.color='#f00';
+ if(customMode=='whole'){applyWhole(customImg||trueImg);btn.textContent=btn2.textContent='[背景切換：現在整張]';
+  document.getElementById('bgPrev').innerHTML='<span style="color:#9f9">背景換好了！整張不切，往上看。按背景切換可換三層版（要用②複製指令生的三列洋紅圖）。</span>';}
+ else if(customMode=='true'){var tb=applyTrue(trueImg||customImg);btn.textContent=btn2.textContent='[背景切換：現在三層]';btn.style.color=btn2.style.color='#c44dff';
+  document.getElementById('bgPrev').innerHTML='<span style="color:#e0aaff">三層模式！三列切線判定在 '+(tb[1]*100).toFixed(0)+'% 和 '+(tb[2]*100).toFixed(0)+'%，去背真疊三層。再按切回整張。</span>';}
+ // v44 假三速退場
+ else{applyWhole(customImg||trueImg);}
+}
+document.getElementById('bgModeBtn').onclick=document.getElementById('bgModeBtn2').onclick=function(){
+ // v45 整張↔三層，單圖共用不擋
+ customMode=(customMode=='true'?'whole':'true');
+ try{localStorage.setItem('petCityBgMode',customMode);}catch(e){}applyCustom();};
+
+function saveCustom(img){try{var sc=Math.min(1,1440/img.naturalWidth);var c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,c.width,c.height);localStorage.setItem('petCityBg',c.toDataURL('image/jpeg',0.85));localStorage.setItem('petCityBgMode',customMode);}catch(e){}}
+function saveTrue(img){try{var sc=Math.min(1,1280/img.naturalWidth);var c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,c.width,c.height);localStorage.setItem('petCityBgTrue',c.toDataURL('image/jpeg',0.9));localStorage.setItem('petCityBgMode',customMode);}catch(e){}}
+function restoreCustom(){try{var d=localStorage.getItem('petCityBg'),dt=localStorage.getItem('petCityBgTrue');
+ if(!d&&!dt)return false;var pending=(d?1:0)+(dt?1:0);
+ // v44
+ function done(){if(--pending>0)return;customMode=localStorage.getItem('petCityBgMode')||'whole';if(customMode=='three')customMode=trueImg?'true':'whole';
+  applyCustom();}
+ if(d){var img=new Image();img.onload=function(){customImg=img;done();};img.onerror=done;img.src=d;}
+ if(dt){var img2=new Image();img2.onload=function(){trueImg=img2;done();};img2.onerror=done;img2.src=dt;}
+ return true;}catch(e){return false;}}
+document.getElementById('myBgBtn').onclick=function(){if(customImg||trueImg)applyCustom();else restoreCustom();};
+document.getElementById('clearBgBtn').onclick=function(){try{localStorage.removeItem('petCityBg');localStorage.removeItem('petCityBgTrue');localStorage.removeItem('petCityBgMode');}catch(e){}customImg=null;trueImg=null;customMode='whole';document.getElementById('bgGroup').style.display='none';document.getElementById('bgModeBtn').style.display='none';document.getElementById('bgPrev').innerHTML='<span style="color:#ff6ec7">自製背景清除了，回到內建。</span>';if(window.setBg)setBg();};
+// v37 復原上一張：換背景前先留一份
+var prevBgState=null;
+function snapshotBg(){prevBgState={customImg:customImg,trueImg:trueImg,mode:customMode};}
+function showUndo(){
+ if(!prevBgState||(!prevBgState.customImg&&!prevBgState.trueImg))return;
+ var b=document.createElement('button');
+ b.textContent='[復原上一張背景]';
+ b.style.cssText='border:1px solid #ff0;color:#ff9;font-size:16px;margin-left:8px;background:#000;cursor:pointer';
+ b.onclick=function(){
+  customImg=prevBgState.customImg;trueImg=prevBgState.trueImg;customMode=prevBgState.mode;
+  try{if(customImg)saveCustom(customImg);else localStorage.removeItem('petCityBg');
+      if(trueImg)saveTrue(trueImg);else localStorage.removeItem('petCityBgTrue');
+      localStorage.setItem('petCityBgMode',customMode);}catch(e){}
+  prevBgState=null;applyCustom();
+  document.getElementById('bgPrev').innerHTML+='<span style="color:#ff9"> 已復原上一張。</span>';
+ };
+ document.getElementById('bgPrev').appendChild(b);
+}
+window.__tryBg=function(img,force){
+ var W=img.naturalWidth,H=img.naturalHeight;
+ if(detectTrue(img)){snapshotBg();trueImg=img;customMode='true';applyCustom();saveTrue(img);showUndo();
+  // v41 真三層優先於截圖攔截
+  window.__toast('背景換好了：真三層，三種速度。','#9f9');return true;}
+ // v37 截圖攔截：大尺寸16:9/16:10像螢幕截圖，先問再收（誤貼截圖會變無限遞迴）
+ if(!force&&W>=1600&&W/H>1.55&&W/H<1.9){
+  window.__toast('這張看起來是螢幕截圖（'+W+'x'+H+'），沒有收。要當背景嗎？','#ff9',[
+   {label:'就是要當背景',color:'#f99',fn:function(){window.__tryBg(img,true);}},
+   {label:'取消',color:'#9f9',fn:function(){window.__toast('好，截圖沒收，背景不動。','#9f9');}}]);
+  return true;
+ }
+ if(W/H<1.2||W/H>3.2)return false;
+ snapshotBg();customImg=img;customMode='whole';
+ // v29 自動保存
+ applyCustom();saveCustom(img);showUndo();
+ window.__toast('背景換好了：整張模式。','#9f9');
+ return true;
+};
+// v29 開站自動載入保存的自製背景
+restoreCustom();
+})();
+</script>
+<!-- v7 說明粉紅框 Q&A：Q淡黃 A淡紫 字1.2倍 -->
+<div style="border:2px solid #ff2e88;margin-top:12px;background:#000;padding:10px 12px;font-family:monospace;line-height:1.7;font-size:19px">
+<div style="color:#ff2e88;font-weight:bold;font-size:22px">【寵物無限城說明】</div>
+<div style="color:#fff3a0">Q：寵物無限城是什麼？</div>
+<div style="color:#d8b4fe">A：路西法的貓狗寵物陪伴網站，寵物最重要的是陪伴。九份夜景、大安森林等台灣景點陸續新增，寵物在城裡跑跳飛行。</div>
+<div style="color:#fff3a0">Q：怎麼玩？</div>
+<div style="color:#d8b4fe">A：換貓換狗、換背景，動作可以自由組合，例如彈跳球＋旋轉、飛行＋彩虹殘影＋分身；點寵物會說話，逗貓棒與灑貓草開啟後點舞台互動。</div>
+<div style="color:#fff3a0">Q：路西法寵物是寵物無限城嗎？</div>
+<div style="color:#d8b4fe">A：是同一個網站。搜尋路西法寵物、寵物無限、無限城寵物，都是寵物無限城 Luciffar PetCity。</div>
+<div style="color:#fff3a0">Q：之後會有更多寵物和景點嗎？</div>
+<div style="color:#d8b4fe">A：會。台灣景點陸續新增，之後更新更多寵物陪伴加入【寵物無限城】，還會追加台詞包，敬請期待！</div>
+<div style="color:#fff3a0">Q：自製寵物怎麼玩？</div>
+<div style="color:#d8b4fe">A：不用管寫了啥，照順序點就對了。<span style="font-size:1.6em;font-weight:bold">①</span>拼形容或按隨機 → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span>圖貼回來，自動去背進城。</div>
+<div style="color:#fff3a0">Q：自製背景怎麼玩？</div>
+<div style="color:#d8b4fe">A：一樣照順序點。不用只選按鈕，世界景點、幻想世界自己打都可以，例如自由女神像＋周邊、天空之城。<span style="font-size:1.6em;font-weight:bold">①</span>選景點或按隨機景點（全台103個） → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span>圖貼回來，自動上牆保存，下次開站還在。想玩三層速度按背景切換。</div>
+<div style="color:#fff3a0">Q：貼圖沒反應怎麼辦？</div>
+<div style="color:#d8b4fe">A：寵物圖要是洋紅底4格、背景圖要是橫幅寬景，程式會自己判定是寵物還是背景。判定不了會跳提示，照<span style="font-size:1.6em;font-weight:bold">①</span><span style="font-size:1.6em;font-weight:bold">②</span><span style="font-size:1.6em;font-weight:bold">③</span><span style="font-size:1.6em;font-weight:bold">④</span>用本站流程重生一張再貼。</div>
+</div>
+<!-- v55 成品GIF展示：為什麼這樣改：說明區下方淡藍框左右並排a001/a002，相對路徑img/避免/pet/子路徑破圖，怎麼測：捲到說明區下方兩張GIF並排播放，手機上下排 -->
+<div style="margin-top:12px;border:2px solid #7ec8f7;border-radius:10px;padding:12px;background:#0a1a2a">
+<div style="color:#aee2ff;font-size:1.3em;font-weight:bold;text-align:center;margin-bottom:10px">成品GIF展示</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<img src="img/a001.gif" alt="成品GIF展示一" loading="lazy" style="flex:1 1 300px;max-width:49%;min-width:260px;border-radius:8px">
+<img src="img/a002.gif" alt="成品GIF展示二" loading="lazy" style="flex:1 1 300px;max-width:49%;min-width:260px;border-radius:8px">
+</div>
+</div>
+<div style="margin-top:12px;border-top:1px solid #f0c040;padding:10px 8px;background:#050607;text-align:center;font-family:monospace;font-size:24px;font-weight:bold">
+<a href="https://luciffar.github.io/" target="_blank" rel="noopener" style="color:#1dff5a;text-decoration:none;margin:0 14px">路西法遊戲廳</a>
+<a href="https://luciffar.github.io/sub" target="_blank" rel="noopener" style="color:#f0c040;text-decoration:none;margin:0 14px">路西法字幕接圖</a>
+<a href="https://luciffar.streamlit.app/" target="_blank" rel="noopener" style="color:#00e5ff;text-decoration:none;margin:0 14px">路西法智庫</a>
+</div>
+<script>
+// v32 GIF輸出：透明寵物+舞台錄製，編碼器內建單檔離線可用
+(function(){
+var btnP=document.getElementById('gifPetBtn'),btnS=document.getElementById('gifStageBtn'),btnT=document.getElementById('gifTrackBtn'),msg=document.getElementById('gifMsg');
+function medianCut(samples,n){
+ var boxes=[samples];
+ while(boxes.length<n){
+  var bi=-1,br=-1,bch=0;
+  for(var i=0;i<boxes.length;i++){var b=boxes[i];if(b.length<2)continue;
+   var mn=[255,255,255],mx=[0,0,0];
+   for(var j=0;j<b.length;j++)for(var c=0;c<3;c++){if(b[j][c]<mn[c])mn[c]=b[j][c];if(b[j][c]>mx[c])mx[c]=b[j][c];}
+   for(var c2=0;c2<3;c2++)if(mx[c2]-mn[c2]>br){br=mx[c2]-mn[c2];bi=i;bch=c2;}}
+  if(bi<0)break;
+  var box=boxes.splice(bi,1)[0];
+  box.sort(function(a,b){return a[bch]-b[bch];});
+  var mid=box.length>>1;
+  boxes.push(box.slice(0,mid));boxes.push(box.slice(mid));
+ }
+ return boxes.map(function(b){var s=[0,0,0];b.forEach(function(p){s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];});
+  return [Math.round(s[0]/b.length),Math.round(s[1]/b.length),Math.round(s[2]/b.length)];});
+}
+// v48
+function makePalette(frames,trans,colors){colors=colors||256;
+ var samples=[];
+ frames.forEach(function(f){var d=f.data;
+  for(var i=0;i<d.length;i+=16){if(trans&&d[i+3]<128)continue;samples.push([d[i],d[i+1],d[i+2]]);}});
+ if(samples.length>60000){var step=samples.length/60000,ns=[];for(var k=0;k<samples.length;k+=step)ns.push(samples[Math.floor(k)]);samples=ns;}
+ var pal=medianCut(samples,trans?colors-1:colors);
+ if(trans)pal.unshift([0,0,0]);
+ while(pal.length<256)pal.push([0,0,0]);
+ return pal;
+}
+function indexFrame(f,pal,trans,cache,colors){colors=colors||256;
+ var d=f.data,n=f.width*f.height,idx=new Uint8Array(n);
+ for(var i=0;i<n;i++){var p=i*4;
+  if(trans&&d[p+3]<128){idx[i]=0;continue;}
+  var key=((d[p]>>3)<<10)|((d[p+1]>>3)<<5)|(d[p+2]>>3);
+  var v=cache[key];
+  if(v===undefined){var best=trans?1:0,bd=1e18;
+   for(var j=trans?1:0;j<colors;j++){var dr=d[p]-pal[j][0],dg=d[p+1]-pal[j][1],db=d[p+2]-pal[j][2];
+    var dist=dr*dr+dg*dg+db*db;if(dist<bd){bd=dist;best=j;if(!dist)break;}}
+   v=best;cache[key]=v;}
+  idx[i]=v;}
+ return idx;
+}
+function lzw(idx,minCode){
+ var clear=1<<minCode,eoi=clear+1,codeSize=minCode+1,next=eoi+1;
+ var dict={},out=[],cur=0,curBits=0;
+ function emit(code){cur|=code<<curBits;curBits+=codeSize;
+  while(curBits>=8){out.push(cur&255);cur>>=8;curBits-=8;}}
+ emit(clear);
+ var prefix=idx[0];
+ for(var i=1;i<idx.length;i++){var k=idx[i],key=prefix*256+k;
+  if(dict[key]!==undefined){prefix=dict[key];}
+  else{emit(prefix);
+   if(next<4096){dict[key]=next++;
+    if(next>(1<<codeSize)&&codeSize<12)codeSize++;}
+   else{emit(clear);dict={};next=eoi+1;codeSize=minCode+1;}
+   prefix=k;}}
+ emit(prefix);emit(eoi);
+ if(curBits>0)out.push(cur&255);
+ return out;
+}
+function encodeGIF(frames,delayCs,trans,colors){
+ var W=frames[0].width,H=frames[0].height;
+ var pal=makePalette(frames,trans,colors),cache={};
+ var bytes=[];
+ function push(){for(var i=0;i<arguments.length;i++)bytes.push(arguments[i]&255);}
+ function str(s){for(var i=0;i<s.length;i++)bytes.push(s.charCodeAt(i));}
+ str('GIF89a');push(W&255,W>>8,H&255,H>>8,0xF7,0,0);
+ pal.forEach(function(c){push(c[0],c[1],c[2]);});
+ push(0x21,0xFF,11);str('NETSCAPE2.0');push(3,1,0,0,0);
+ frames.forEach(function(f){
+  push(0x21,0xF9,4,trans?9:8,delayCs&255,delayCs>>8,0,0);
+  push(0x2C,0,0,0,0,W&255,W>>8,H&255,H>>8,0);
+  push(8);
+  var data=lzw(indexFrame(f,pal,trans,cache,colors),8);
+  for(var i=0;i<data.length;i+=255){var chunk=data.slice(i,i+255);push(chunk.length);chunk.forEach(function(b){bytes.push(b);});}
+  push(0);
+ });
+ push(0x3B);
+ return new Blob([new Uint8Array(bytes)],{type:'image/gif'});
+}
+function download(blob,name){
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function stamp(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};
+ return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());}
+function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i);};i.onerror=rej;i.src=src;});}
+function bgUrl(el){var m=/url\(["']?(.*?)["']?\)/.exec(el.style.backgroundImage||'');return m?m[1]:null;}
+btnP.onclick=function(){
+ var pet=document.getElementById('pet'),src=bgUrl(pet);
+ if(!src){msg.textContent='找不到寵物圖';return;}
+ msg.textContent='寵物GIF製作中…';
+ loadImg(src).then(function(img){
+  var cw=img.naturalWidth/4,ch=img.naturalHeight/2,frames=[];
+  for(var k=0;k<4;k++){
+   var c=document.createElement('canvas');c.width=320;c.height=320;
+   var x=c.getContext('2d',{willReadFrequently:true});
+   var sc=Math.min(320/cw,320/ch),dw=cw*sc,dh=ch*sc;
+   x.drawImage(img,k*cw,0,cw,ch,(320-dw)/2,320-dh,dw,dh);
+   frames.push(x.getImageData(0,0,320,320));
+  }
+  var delay=Math.max(2,Math.round((+document.getElementById('spd').value)/10));
+  download(encodeGIF(frames,delay,true),'pet-'+stamp()+'.gif');
+  msg.textContent='透明寵物GIF好了！';
+ }).catch(function(){msg.textContent='寵物圖讀不到，換一隻再試';});
+};
+function drawStage(ctx,W,H,imgs,camX){
+ // v48 追蹤縮放
+ var stage=document.getElementById('stage'),sc=(camX==null)?W/stage.clientWidth:W/720;
+ ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.scale(sc,sc);if(camX!=null)ctx.translate(-camX,0);
+ for(var layer=0;layer<3;layer++){
+  if(layer==1){var moon=document.getElementById('moon');
+   if(moon.style.display!='none'&&imgs.moon){
+    ctx.save();ctx.shadowColor='rgba(245,238,200,.55)';ctx.shadowBlur=14;
+    ctx.drawImage(imgs.moon,stage.clientWidth*0.62,10,52,52);ctx.restore();}}
+  var strip=document.getElementById('bg'+layer).firstChild;
+  var m=/translateX\((-?[\d.]+)px\)/.exec(strip.style.transform||'');
+  var off=m?parseFloat(m[1]):0;
+  for(var j=0;j<strip.children.length;j++){
+   var cell=strip.children[j],src=bgUrl(cell);
+   if(!src||!imgs[src])continue;
+   var img=imgs[src],baseLeft=parseFloat(cell.style.left)+off;
+   var period=window.__bgPeriod||1440;
+   for(var sh=-1;sh<=1;sh++){var left=baseLeft+sh*period;
+   var viewL=(camX==null)?0:camX,viewR=viewL+((camX==null)?stage.clientWidth:720);
+   if(left>viewR||left+parseFloat(cell.style.width)<viewL)continue;
+   var bs=(cell.style.backgroundSize||'720px 360px').split(' ');
+   var bw=parseFloat(bs[0]),bh=parseFloat(bs[1]);
+   var bp=(cell.style.backgroundPosition||'0 0').split(' ');
+   var bx=parseFloat(bp[0])||0,by=parseFloat(bp[1])||0;
+   ctx.save();
+   ctx.beginPath();ctx.rect(left,0,parseFloat(cell.style.width),360);ctx.clip();
+   if((cell.style.transform||'').indexOf('scaleX(-1)')>=0){
+    ctx.translate(left+parseFloat(cell.style.width),0);ctx.scale(-1,1);
+    ctx.drawImage(img,bx,by,bw,bh);
+   }else ctx.drawImage(img,left+bx,by,bw,bh);
+   ctx.restore();}
+  }
+ }
+ // v56 貓草粒子畫進GIF：為什麼這樣改：drawStage只畫背景月亮寵物，z4的🌿文字div沒畫錄不到
+ // 怎麼測：開灑貓草點舞台馬上錄舞台GIF，GIF裡要有🌿掉落旋轉淡出
+ stage.querySelectorAll('div').forEach(function(el){
+  if(el.textContent.trim()!='🌿')return;
+  var cs=getComputedStyle(el);
+  var mm=/matrix\(([^)]+)\)/.exec(cs.transform||'');
+  var v=mm?mm[1].split(',').map(parseFloat):[1,0,0,1,0,0];
+  ctx.save();
+  ctx.globalAlpha=parseFloat(cs.opacity||1);
+  ctx.font='18px serif';ctx.textBaseline='top';
+  ctx.translate(parseFloat(el.style.left)+9,parseFloat(el.style.top)+9);
+  ctx.transform(v[0],v[1],v[2],v[3],v[4],v[5]);
+  ctx.fillText('🌿',-9,-9);
+  ctx.restore();
+ });
+ var pets=[];
+ stage.querySelectorAll('div').forEach(function(el){
+  if(el.style.zIndex=='5'&&bgUrl(el))pets.push(el);});
+ pets.sort(function(a,b){return (a.id=='pet'?1:0)-(b.id=='pet'?1:0);});
+ pets.forEach(function(el){
+  var img=imgs[bgUrl(el)];if(!img)return;
+  var bp=(el.style.backgroundPosition||'0 0').split(' ');
+  var fx=-parseFloat(bp[0])/140,fy=-parseFloat(bp[1])/140;
+  var cw=img.naturalWidth/4,ch=img.naturalHeight/2;
+  var left=parseFloat(el.style.left),bottom=parseFloat(el.style.bottom);
+  var tm=/scale\((-?[\d.]+),\s*(-?[\d.]+)\)\s*rotate\((-?[\d.]+)deg\)/.exec(el.style.transform||'');
+  var sx=tm?parseFloat(tm[1]):1,sy=tm?parseFloat(tm[2]):1,rot=tm?parseFloat(tm[3]):0;
+  ctx.save();
+  ctx.globalAlpha=parseFloat(el.style.opacity||1);
+  var hm=/hue-rotate\((-?[\d.]+)deg\)/.exec(el.style.filter||'');
+  if(hm)ctx.filter='hue-rotate('+hm[1]+'deg)';
+  ctx.translate(left+70,360-bottom-70);
+  ctx.rotate(rot*Math.PI/180);ctx.scale(sx,sy);
+  ctx.drawImage(img,fx*cw,fy*ch,cw,ch,-70,-70,140,140);
+  ctx.restore();
+ });
+ // v56 台詞泡泡畫進GIF：白底黑字照畫面位置，怎麼測：點寵物說話時錄GIF要有泡泡
+ var bub=document.getElementById('bubble');
+ if(bub&&bub.style.display!='none'&&bub.textContent){
+  ctx.save();ctx.font='16px sans-serif';
+  var bw=ctx.measureText(bub.textContent).width+16;
+  var bx2=parseFloat(bub.style.left||0),by2=360-parseFloat(bub.style.bottom||0)-28;
+  ctx.fillStyle='#fff';ctx.fillRect(bx2,by2,bw,28);
+  ctx.fillStyle='#000';ctx.textBaseline='middle';
+  ctx.fillText(bub.textContent,bx2+8,by2+15);
+  ctx.restore();
+ }
+ ctx.restore();
+}
+function recordStage(track){
+ var stage=document.getElementById('stage');
+ var srcs={};
+ stage.querySelectorAll('div').forEach(function(el){var u=bgUrl(el);if(u)srcs[u]=1;});
+ var urls=Object.keys(srcs);
+ msg.textContent=(track?'追蹤':'全畫面')+'GIF錄製中…4秒';
+ Promise.all(urls.map(function(u){return loadImg(u).then(function(i){return [u,i];},function(){return [u,null];});}))
+ .then(function(pairs){
+  var imgs={};pairs.forEach(function(p){if(p[1])imgs[p[0]]=p[1];});
+  return loadImg('img/moon.png').then(function(i){imgs.moon=i;return imgs;},function(){return imgs;});
+ }).then(function(imgs){
+  // v48 B組 寬540
+  var W=540,H=track?270:Math.round(360*540/stage.clientWidth),frames=[],n=0;
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var ctx=c.getContext('2d',{willReadFrequently:true});
+  // v50
+  window.__gifBgBoost=1;
+  var timer=setInterval(function(){
+   var camX=null;if(track){var pp=document.getElementById('pet');camX=parseFloat(pp.style.left)+70-360;}drawStage(ctx,W,H,imgs,camX);
+   frames.push(ctx.getImageData(0,0,W,H));
+   n++;msg.textContent='舞台GIF錄製中…'+Math.ceil((80-n)/20)+'秒';
+   // v48 20fps錄4秒 v49 恢復背景
+   if(n>=80){clearInterval(timer);window.__gifBgBoost=0;
+    msg.textContent='舞台GIF編碼中…';
+    setTimeout(function(){
+     // v48 延遲5=20fps 128色
+     download(encodeGIF(frames,5,false,128),'pet-city-'+(track?'track-':'')+stamp()+'.gif');
+     msg.textContent='舞台GIF好了！';
+    },30);}
+  // v48 50ms抓一幀
+  },50);
+ });
+}
+btnS.onclick=function(){recordStage(false);};
+btnT.onclick=function(){recordStage(true);};
+})();
+</script>
+</body></html>
