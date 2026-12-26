@@ -43,6 +43,7 @@
 <title>寵物無限城-路西法 (by luciffar)</title>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{background:#000;color:#c0c0c0;font-family:monospace;margin:0;padding:8px;font-size:16px}
 a{color:#0ff}
 button{background:#000;color:#c0c0c0;border:0;font-family:monospace;font-size:16px;padding:4px 6px;cursor:pointer}
@@ -56,20 +57,53 @@ button:hover:not(:disabled){background:#c0c0c0;color:#000}
 .familybar .home img{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid rgba(240,192,64,.55)}
 .familybar .home .zh{color:#fff;font-size:20px;font-weight:bold;letter-spacing:2px}
 .familybar .home .en{color:#00e5ff;font-size:13px;letter-spacing:1px}
-.familybar nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.familybar nav a{color:#fff;text-decoration:none;padding:5px 10px;border:1px solid rgba(0,229,255,.35);border-radius:6px}
-.familybar nav a:hover{color:#00e5ff;border-color:#00e5ff}
+/* v59 導覽列照批次開圖v23彩色藥丸樣式 */
+.familybar nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.familybar nav a{text-decoration:none;font-weight:900;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;border:1px solid;border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.35)}
+.familybar nav a:hover{filter:brightness(1.3)}
+.familybar nav.closed a{display:none}
+.tool-hall{color:#fff;border-color:#fff}
+.tool-sub{color:#4da3ff;border-color:#4da3ff}
+.tool-ptt{color:#1dff5a;border-color:#1dff5a}
+.tool-pet{color:#c44dff;border-color:#c44dff;text-shadow:0 0 8px rgba(196,77,255,.9);box-shadow:0 0 10px rgba(196,77,255,.55)}
+.tool-think{color:#ff6b9d;border-color:#ff6b9d}
+.tool-pic{color:#f0c040;border-color:#f0c040}
+.tool-list{color:#fff;border-color:#fff}
+.tool-lang{color:#00e5ff;border-color:#00e5ff}
+#navToggle{background:transparent;color:#f0c040;border:1px solid rgba(240,192,64,.55);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;margin-left:4px}
+/* v65 區目錄導航放收合旁邊填空位，顏色照各區框色 */
+.secnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.secnav a{text-decoration:none;font-weight:bold;font-size:13px;padding:5px 10px;border:1px solid;border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.35)}
+.secnav a:hover{filter:brightness(1.4)}
+[id]{scroll-margin-top:160px}
+.navArrow{color:#f33;font-size:18px;font-weight:900;text-shadow:0 0 8px rgba(255,51,51,.9);vertical-align:-2px}
 </style></head><body id="top">
-<!-- pet-city v56：舞台GIF畫入灑貓草🌿粒子與台詞泡泡；原 v55：說明區下方新增淡藍框成品GIF展示img/a001.gif與a002.gif並排，修說明舊文案三速切換改背景切換；原 v54：錄GIF期間dt上限25ms修主角背景加速過頭，canvas加willReadFrequently消黃警告；原 v53：註解全部獨立一行，修 v52 殘留 mode/playing/seqs 宣告被註解吃掉；原 v52：2026-12-26 自 ptt-color-v60.html 抽離；v3 修 LED 按鈕被寵物按鈕綁定蓋掉；v2 補搬 LED，九張圖讀 img/ 資料夾 -->
+<!-- pet-city v65：收合旁邊加八區目錄導航小藥丸；原 v64：修cc4~cc7不能放大燈箱改事件委派；原 v63：最下面新增紫框高級版進階示範教學cc4~cc7可放大；原 v62：進階示範下方新增高級版指定動作紫框簡易/危險/自訂/隨機；原 v61：各框加邊框色壓暗淡底色照CC蒂芬妮框邏輯；原 v60：頁尾三連結改©2026 LUCIFFAR AI版權宣言加回最上面；原 v59：導覽列照批次開圖v23補齊八顆彩色藥丸加收合按鈕，併入v58圖片點放大；原 v58：展示圖點放大全螢幕燈箱cc1~cc3與a001/a002；原 v57：成品GIF展示下方新增蒂芬妮藍框進階示範教學cc1~cc3；原 v56：舞台GIF畫入灑貓草🌿粒子與台詞泡泡；原 v55：說明區下方新增淡藍框成品GIF展示img/a001.gif與a002.gif並排，修說明舊文案三速切換改背景切換；原 v54：錄GIF期間dt上限25ms修主角背景加速過頭，canvas加willReadFrequently消黃警告；原 v53：註解全部獨立一行，修 v52 殘留 mode/playing/seqs 宣告被註解吃掉；原 v52：2026-12-26 自 ptt-color-v60.html 抽離；v3 修 LED 按鈕被寵物按鈕綁定蓋掉；v2 補搬 LED，九張圖讀 img/ 資料夾 -->
 <!-- v5 家族列：照遊戲廳 brand 結構，白+青，金線，左上 #top 回頂部 -->
 <header class="familybar">
-<a class="home" href="#top" aria-label="寵物無限城 Luciffar PetCity 回到頂部"><img src="img/logo.jpg" alt=""><span><span class="zh">寵物無限城</span><br><span class="en">Luciffar PetCity <span style="color:#8a9">v56</span></span></span></a>
-<nav>
-<a href="https://luciffar.github.io/" target="_blank" rel="noopener">路西法遊戲廳</a>
-<a href="https://luciffar.github.io/ptt" target="_blank" rel="noopener">PTT文字上色</a>
-<a href="https://luciffar.github.io/sub" target="_blank" rel="noopener">字幕接圖</a>
-<a href="https://luciffar.github.io/pic" target="_blank" rel="noopener">批次開圖</a>
-<a href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">路西法智庫</a>
+<a class="home" href="#top" aria-label="寵物無限城 Luciffar PetCity 回到頂部"><img src="img/logo.jpg" alt=""><span><span class="zh">寵物無限城</span><br><span class="en">Luciffar PetCity <span style="color:#8a9">v65</span></span></span></a>
+<button id="navToggle" type="button">收合 <span class="navArrow">◀</span></button>
+<!-- v65 目錄導航：為什麼這樣改：收合旁邊空位放八區小藥丸點了平滑捲動，收合只收家族列目錄留著，怎麼測：逐顆點跳到對應區不被導覽列擋住 -->
+<nav class="secnav" aria-label="本頁目錄">
+<a href="#top" style="color:#1dff5a;border-color:#1dff5a">🏰 舞台</a>
+<a href="#secPet" style="color:#0ff;border-color:#0ff">🐾 寵物</a>
+<a href="#secBg" style="color:#ff0;border-color:#ff0">🌆 背景</a>
+<a href="#secHelp" style="color:#ff2e88;border-color:#ff2e88">❓ 說明</a>
+<a href="#secGif" style="color:#7ec8f7;border-color:#7ec8f7">🎞 GIF</a>
+<a href="#secDemo" style="color:#0abab5;border-color:#0abab5">🎓 示範</a>
+<a href="#secAdv" style="color:#c44dff;border-color:#c44dff">⭐ 高級版</a>
+<a href="#secAdvDemo" style="color:#e0aaff;border-color:#e0aaff">🎓 高級示範</a>
+</nav>
+<!-- v59 導覽列補齊照批次開圖v23順序：本站🏰不加箭頭點了回頂部，EN連pet/en英文版之後做，怎麼測：八顆藥丸齊全點收合整排消失按鈕變家族再點展開 -->
+<nav class="nav-tools" aria-label="路西法家族工具站">
+<a class="tool-hall" href="https://luciffar.github.io/" target="_blank" rel="noopener">🛸 路西法遊戲廳 ↗</a>
+<a class="tool-sub" href="https://luciffar.github.io/sub/" target="_blank" rel="noopener">🎬 字幕接圖 ↗</a>
+<a class="tool-ptt" href="https://luciffar.github.io/ptt" target="_blank" rel="noopener">🐾 PTT文字上色 ↗</a>
+<a class="tool-pet" href="#top">🏰 寵物無限城</a>
+<a class="tool-think" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">🧠 路西法智庫 ↗</a>
+<a class="tool-pic" href="https://luciffar.github.io/pic/" target="_blank" rel="noopener">🖼 路西法批次開圖 ↗</a>
+<a class="tool-list" href="https://luciffar.github.io/list" target="_blank" rel="noopener">📋 家族列表 ↗</a>
+<a class="tool-lang" href="https://luciffar.github.io/pet/en/" target="_blank" rel="noopener">EN ↗</a>
 </nav>
 </header>
 <div id="petBox" style="border:2px solid #0f0;background:#000;position:relative;overflow:hidden;font-family:monospace;color:#0f0">
@@ -237,7 +271,7 @@ requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();
 </script>
 <!-- v9 寵物創造器前段：大框+按鈕+隨機+複製指令，先四腳類 -->
-<div style="border:2px solid #0ff;margin-top:12px;background:#000;padding:10px 12px;font-family:monospace;line-height:1.7">
+<div id="secPet" style="border:2px solid #0ff;margin-top:12px;background:#002626;padding:10px 12px;font-family:monospace;line-height:1.7">
 <div style="color:#0ff;font-weight:bold;font-size:20px">【創造你的寵物】</div>
 <div style="color:#fff3a0"><span style="font-size:1.6em;font-weight:bold">①</span> 你想養什麼寵物？自己打，或點右邊按鈕拼，也可以按隨機。</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
@@ -255,7 +289,7 @@ requestAnimationFrame(tick);})();
 <span id="petMsg" style="color:#ff3"></span>
 </div>
 <div style="color:#ccc;font-size:18px">步驟：<span style="font-size:1.6em;font-weight:bold">①</span>拼形容 → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span> Ctrl+V 貼回來，程式智能判定規格</div>
-<div id="petDrop" style="border:2px dashed #ff2e88;margin-top:8px;padding:14px;text-align:center;color:#ff9ec7;cursor:pointer"><span style="font-size:1.6em;font-weight:bold">④</span> 圖生好了？支援 Ctrl+V 直接貼圖，也可點上傳或拖放，程式智能判定規格（PNG／JPG／WEBP／截圖都可以）</div>
+<div id="petDrop" style="border:2px dashed #ff2e88;margin-top:8px;background:#260a18;padding:14px;text-align:center;color:#ff9ec7;cursor:pointer"><span style="font-size:1.6em;font-weight:bold">④</span> 圖生好了？支援 Ctrl+V 直接貼圖，也可點上傳或拖放，程式智能判定規格（PNG／JPG／WEBP／截圖都可以）</div>
 <div style="color:#f66;font-size:14px">註：只有本站流程產出的 Meta AI 圖才能完整支援，其他圖片效果不佳。</div>
 <input type="file" id="petFile" accept="image/*" style="display:none">
 <div>去背容差 <input type="range" id="petTol" min="30" max="160" value="80"> <span id="petTolVal" style="color:#ff0">80</span> <button id="petTolReset">[回預設]</button> <span style="color:#888">粉紅配件被吃掉就往左拉，洋紅去不乾淨往右拉</span></div> <!-- v46 容差數字+回預設 -->
@@ -413,7 +447,7 @@ function process(img){
 })();
 </script>
 <!-- v18 自訂背景黃色框：三等份分帶指令、智能判定切線、三層視差 -->
-<div style="border:2px solid #ff0;margin-top:12px;background:#000;padding:10px 12px;font-family:monospace;line-height:1.7">
+<div id="secBg" style="border:2px solid #ff0;margin-top:12px;background:#262600;padding:10px 12px;font-family:monospace;line-height:1.7">
 <div style="color:#ff0;font-weight:bold;font-size:20px">【創造你的背景】</div>
 <div style="color:#fff3a0"><span style="font-size:1.6em;font-weight:bold">①</span> 你想去哪個景點？自己打，或點按鈕選。</div>
 <div style="color:#7dd3fc;font-size:18px">不只台灣，世界景點也可以自己打，例如：自由女神像＋周邊、巴黎鐵塔＋塞納河。幻想世界也可以，例如：天空之城、魔法森林、海底王國、未來都市。</div>
@@ -426,7 +460,7 @@ function process(img){
 <span id="bgMsg" style="color:#ff3"></span>
 </div>
 <div style="color:#ccc;font-size:18px">步驟：<span style="font-size:1.6em;font-weight:bold">①</span>選景點 → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span> Ctrl+V 貼回來，程式智能判定是寵物還是背景</div>
-<div id="bgDrop" style="border:2px dashed #ff0;margin-top:8px;padding:14px;text-align:center;color:#ff9;cursor:pointer"><span style="font-size:1.6em;font-weight:bold">④</span> 背景圖生好了？支援 Ctrl+V 直接貼圖，也可點上傳或拖放，程式智能判定切線分三層</div>
+<div id="bgDrop" style="border:2px dashed #ff0;margin-top:8px;background:#1f1f00;padding:14px;text-align:center;color:#ff9;cursor:pointer"><span style="font-size:1.6em;font-weight:bold">④</span> 背景圖生好了？支援 Ctrl+V 直接貼圖，也可點上傳或拖放，程式智能判定切線分三層</div>
 <div style="color:#f66;font-size:14px">註：只有本站流程產出的 Meta AI 圖才能完整支援，其他圖片效果不佳。換回內建背景按上面的九份夜景／大安森林按鈕。</div>
 <input type="file" id="bgFile" accept="image/*" style="display:none">
 <div id="bgPrev" style="margin-top:6px"></div><button id="bgModeBtn" style="display:none;border:1px solid #ff0;color:#f00;font-size:18px;margin-top:6px">[背景切換]</button>
@@ -661,7 +695,7 @@ restoreCustom();
 })();
 </script>
 <!-- v7 說明粉紅框 Q&A：Q淡黃 A淡紫 字1.2倍 -->
-<div style="border:2px solid #ff2e88;margin-top:12px;background:#000;padding:10px 12px;font-family:monospace;line-height:1.7;font-size:19px">
+<div id="secHelp" style="border:2px solid #ff2e88;margin-top:12px;background:#260a18;padding:10px 12px;font-family:monospace;line-height:1.7;font-size:19px">
 <div style="color:#ff2e88;font-weight:bold;font-size:22px">【寵物無限城說明】</div>
 <div style="color:#fff3a0">Q：寵物無限城是什麼？</div>
 <div style="color:#d8b4fe">A：路西法的貓狗寵物陪伴網站，寵物最重要的是陪伴。九份夜景、大安森林等台灣景點陸續新增，寵物在城裡跑跳飛行。</div>
@@ -679,17 +713,130 @@ restoreCustom();
 <div style="color:#d8b4fe">A：寵物圖要是洋紅底4格、背景圖要是橫幅寬景，程式會自己判定是寵物還是背景。判定不了會跳提示，照<span style="font-size:1.6em;font-weight:bold">①</span><span style="font-size:1.6em;font-weight:bold">②</span><span style="font-size:1.6em;font-weight:bold">③</span><span style="font-size:1.6em;font-weight:bold">④</span>用本站流程重生一張再貼。</div>
 </div>
 <!-- v55 成品GIF展示：為什麼這樣改：說明區下方淡藍框左右並排a001/a002，相對路徑img/避免/pet/子路徑破圖，怎麼測：捲到說明區下方兩張GIF並排播放，手機上下排 -->
-<div style="margin-top:12px;border:2px solid #7ec8f7;border-radius:10px;padding:12px;background:#0a1a2a">
+<div id="secGif" style="margin-top:12px;border:2px solid #7ec8f7;border-radius:10px;padding:12px;background:#0a1a2a">
 <div style="color:#aee2ff;font-size:1.3em;font-weight:bold;text-align:center;margin-bottom:10px">成品GIF展示</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-<img src="img/a001.gif" alt="成品GIF展示一" loading="lazy" style="flex:1 1 300px;max-width:49%;min-width:260px;border-radius:8px">
-<img src="img/a002.gif" alt="成品GIF展示二" loading="lazy" style="flex:1 1 300px;max-width:49%;min-width:260px;border-radius:8px">
+<img src="img/a001.gif" class="zoomable" alt="成品GIF展示一" loading="lazy" style="flex:1 1 300px;max-width:49%;min-width:260px;border-radius:8px;cursor:zoom-in">
+<img src="img/a002.gif" class="zoomable" alt="成品GIF展示二" loading="lazy" style="flex:1 1 300px;max-width:49%;min-width:260px;border-radius:8px;cursor:zoom-in">
 </div>
 </div>
-<div style="margin-top:12px;border-top:1px solid #f0c040;padding:10px 8px;background:#050607;text-align:center;font-family:monospace;font-size:24px;font-weight:bold">
-<a href="https://luciffar.github.io/" target="_blank" rel="noopener" style="color:#1dff5a;text-decoration:none;margin:0 14px">路西法遊戲廳</a>
-<a href="https://luciffar.github.io/sub" target="_blank" rel="noopener" style="color:#f0c040;text-decoration:none;margin:0 14px">路西法字幕接圖</a>
-<a href="https://luciffar.streamlit.app/" target="_blank" rel="noopener" style="color:#00e5ff;text-decoration:none;margin:0 14px">路西法智庫</a>
+<!-- v57 進階示範教學：為什麼這樣改：成品GIF展示下方蒂芬妮藍大框，三張cc圖橫排教修正指令，怎麼測：捲到GIF展示下方三圖並排編號文案正確，手機上下排 -->
+<div id="secDemo" style="margin-top:12px;border:3px solid #0abab5;border-radius:10px;padding:12px;background:#062a29">
+<div style="color:#81d8d0;font-size:1.3em;font-weight:bold;text-align:center;margin-bottom:10px">進階示範教學：怎麼修正 META AI 指令</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;text-align:center">
+<div style="flex:1 1 260px;max-width:32%;min-width:240px"><img src="img/cc1.png" class="zoomable" alt="進階示範一換服裝" loading="lazy" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#d8fffb;font-size:1.15em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">①</span> 換服裝</div></div>
+<div style="flex:1 1 260px;max-width:32%;min-width:240px"><img src="img/cc2.png" class="zoomable" alt="進階示範二換手腳" loading="lazy" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#d8fffb;font-size:1.15em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">②</span> 換手腳</div></div>
+<div style="flex:1 1 260px;max-width:32%;min-width:240px"><img src="img/cc3.png" class="zoomable" alt="進階示範三換配件" loading="lazy" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#d8fffb;font-size:1.15em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">③</span> 換配件</div></div>
+</div>
+<div style="color:#aee8e3;text-align:center;margin-top:10px">也可一次全換，但比較無法控制隨機性</div>
+</div>
+<!-- v58 圖片點放大：為什麼這樣改：展示圖太小看不清教學細節，點圖全螢幕放大，怎麼測：點cc1~cc3與a001/a002任一張放大置中，再點或Esc關閉 -->
+<div id="zoomBox" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);cursor:zoom-out;align-items:center;justify-content:center">
+<img id="zoomImg" alt="放大圖" style="max-width:96vw;max-height:96vh;border-radius:8px">
+</div>
+<script>
+(function(){
+var zb=document.getElementById('zoomBox'),zi=document.getElementById('zoomImg');
+// v64 改事件委派：為什麼這樣改：舊綁定只綁到程式位置之前的圖cc4~cc7漏綁，怎麼測：cc1~cc7與a001/a002全部點了都放大
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.classList&&e.target.classList.contains('zoomable')){zi.src=e.target.src;zb.style.display='flex';}
+});
+zb.onclick=function(){zb.style.display='none';zi.removeAttribute('src');};
+document.addEventListener('keydown',function(e){if(e.key=='Escape')zb.onclick();});
+})();
+</script>
+<!-- v62 高級版指定動作：為什麼這樣改：進階示範下方紫框，簡易動作不動手腳比較安全，危險動作完全解放加警語，怎麼測：點簡易/危險/隨機/自訂指令內容正確切換，複製貼上看全文 -->
+<div id="secAdv" style="margin-top:12px;border:3px solid #c44dff;border-radius:10px;padding:12px;background:#1e0a2a;font-family:monospace;line-height:1.7">
+<div style="color:#e0aaff;font-size:20px;font-weight:bold">【創造你的寵物・高級版】指定動作，完全解放</div>
+<div style="color:#ccc">寵物形容沿用上面【創造你的寵物】拼好的那隻。去 Meta AI 時先把原寵物圖貼給它當參考，再貼指令，才是同一隻。</div>
+<div style="color:#9f9;font-weight:bold;margin-top:8px">簡易動作（不動手腳，比較不容易出包）</div>
+<div id="advSafe"></div>
+<div style="color:#f66;font-weight:bold;margin-top:8px">⚠ 可能生出五隻腳，如果不能接受請勿使用</div>
+<div id="advRisky"></div>
+<div style="margin-top:8px;color:#ccc">自訂動作：<input id="advCustom" placeholder="自己打，例如：打太極" style="background:#111;color:#fff;border:1px solid #c44dff;font-family:monospace;font-size:16px;padding:4px;width:220px">
+<button id="advRandom" style="border:1px solid #ff2e88;color:#ff9ec7;font-size:18px">[🎲 隨機動作]</button></div>
+<div style="color:#f66">⚠ 隨機是抽盲盒，可能抽到危險動作，生出更不受控的圖片，腳的數量不保證，不能接受請勿使用</div>
+<div style="margin-top:8px">
+<button id="advCopy" style="border:1px solid #0f0;color:#9f9;font-size:18px"><span style="font-size:1.6em;font-weight:bold">②</span>[複製指令]</button>
+<a href="https://meta.ai" target="_blank" rel="noopener" style="border:1px solid #c44dff;color:#e0aaff;padding:4px 6px;text-decoration:none"><span style="font-size:1.6em;font-weight:bold">③</span>[去 Meta AI 貼上生圖]</a>
+<span id="advMsg" style="color:#ff3"></span></div>
+<div style="color:#ccc">步驟：<span style="font-size:1.6em;font-weight:bold">①</span>選動作 → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 先貼原寵物圖再貼指令 → <span style="font-size:1.6em;font-weight:bold">④</span> Ctrl+V 貼回來</div>
+<details><summary style="cursor:pointer;color:#e0aaff">「看組好的指令」(進階選項高手專用可細部修改新手可略過不看)</summary>
+<textarea id="advPrompt" rows="10" readonly style="width:100%;background:#111;color:#aaa;border:1px solid #555;font-family:monospace;font-size:14px"></textarea></details>
+</div>
+<script>
+(function(){
+var safe=['原地擺頭','點頭','眨眼微笑','耳朵抖動','搖尾巴','打哈欠','睡覺呼吸','吐舌頭','眼睛變愛心','嘴巴嚼東西'];
+var risky=['揮手打招呼','舔毛洗臉','原地小跳','跑步','游泳','後空翻','跳舞','打太極','飛翔','爬樹','踢球','騎腳踏車','滑滑板'];
+var cur={act:safe[0],kind:'safe'};
+var custom=document.getElementById('advCustom');
+function tpl(){
+ var d=document.getElementById('petDesc').value.trim()||'在上面【創造你的寵物】先拼好你的寵物形容';
+ var head='參考我附上的原寵物圖，同一隻角色、同服裝同配件，只換動作\n畫一隻【'+d+'】\nQ版大頭短腿，側面全身\n橫排 4 格，4 格全部面朝右，不要轉身、不要正面\n';
+ var body;
+ if(cur.kind=='safe'){
+  body='站在原地，手腳完全不動，只動頭／耳朵／尾巴／嘴巴／肚子\n動作：【'+cur.act+'】\n4 格是這個小動作的連續變化：第1格起始、第2格進行、第3格最明顯、第4格回到起始\n';
+ }else{
+  body='動作：【'+cur.act+'】\n4 格分解這個動作的連續過程：第1格起始、第2格進行、第3格高潮、第4格收尾\n';
+ }
+ return head+body+'同一隻角色，每格大小一致，置中，腳底同一高度\n每格等寬，角色不要跨格\n純洋紅色背景 #FF00FF\n不要陰影、不要文字、不要邊框、不要格線';
+}
+function upd(){document.getElementById('advPrompt').value=tpl();}
+function mark(){
+ document.querySelectorAll('#advSafe button,#advRisky button').forEach(function(b){
+  var on=(b.textContent==cur.act&&!custom.value.trim());
+  b.style.background=on?'#c44dff':'transparent';
+  b.style.color=on?'#fff':(b.parentNode.id=='advSafe'?'#9f9':'#f99');
+ });
+}
+function make(list,id,kind){
+ var box=document.getElementById(id);
+ list.forEach(function(a){
+  var b=document.createElement('button');
+  b.textContent=a;
+  b.style.cssText='border:1px solid '+(kind=='safe'?'#0f0':'#f66')+';background:transparent;font-size:16px;margin:2px;cursor:pointer;font-family:monospace';
+  b.onclick=function(){cur={act:a,kind:kind};custom.value='';mark();upd();};
+  box.appendChild(b);
+ });
+}
+make(safe,'advSafe','safe');
+make(risky,'advRisky','risky');
+custom.oninput=function(){
+ if(custom.value.trim())cur={act:custom.value.trim(),kind:'custom'};
+ mark();upd();
+};
+document.getElementById('petDesc').addEventListener('input',upd);
+document.getElementById('advRandom').onclick=function(){
+ var all=safe.map(function(a){return[a,'safe'];}).concat(risky.map(function(a){return[a,'risky'];}));
+ var p=all[Math.floor(Math.random()*all.length)];
+ cur={act:p[0],kind:p[1]};custom.value='';mark();upd();
+ document.getElementById('advMsg').textContent='抽到：'+p[0]+(p[1]=='risky'?'（危險動作！）':'');
+};
+document.getElementById('advCopy').onclick=function(){
+ upd();
+ var ta=document.getElementById('advPrompt');
+ function done(){document.getElementById('advMsg').textContent='指令複製好了！先貼原寵物圖再貼指令';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand('copy');done();});}
+ else{ta.select();document.execCommand('copy');done();}
+};
+mark();upd();
+})();
+</script>
+<!-- v63 高級版進階示範教學：為什麼這樣改：最下面一區紫框配高級版，cc4~cc7四圖橫排可點放大，怎麼測：捲到底四圖並排文案正確點圖放大手機兩排 -->
+<div id="secAdvDemo" style="margin-top:12px;border:3px solid #c44dff;border-radius:10px;padding:12px;background:#1e0a2a">
+<div style="color:#e0aaff;font-size:1.3em;font-weight:bold;text-align:center;margin-bottom:10px">進階示範教學：【創造你的寵物・高級版】指定動作，完全解放</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;text-align:center">
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc4.png" alt="進階示範站在原地，手腳完全不動，只動頭" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">④</span> 站在原地，手腳完全不動，只動頭</div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc5.png" alt="進階示範跳舞" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑤</span> 跳舞</div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc6.png" alt="進階示範跳舞結果" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑥</span> 跳舞結果</div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc7.png" alt="進階示範游泳" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑦</span> 游泳</div></div>
+</div>
+</div>
+<!-- v60 頁尾改版權宣言：為什麼這樣改：三連結與導覽列重複拿掉，換品牌版權加回最上面，怎麼測：捲到底三行置中點回最上面跳回頂部 -->
+<div style="margin-top:12px;border-top:1px solid #f0c040;padding:14px 8px;background:#050607;text-align:center;font-family:monospace">
+<div style="color:#f0c040;font-size:20px;font-weight:bold">© 2026 LUCIFFAR AI. All rights reserved.</div>
+<div style="color:#fff;font-size:15px;margin-top:4px">路西法AI家族版權所有</div>
+<a href="#top" style="display:inline-block;color:#00e5ff;text-decoration:none;font-size:17px;font-weight:bold;margin-top:10px;padding:6px 16px;border:1px solid #00e5ff;border-radius:999px">⬆ 回最上面</a>
 </div>
 <script>
 // v32 GIF輸出：透明寵物+舞台錄製，編碼器內建單檔離線可用
@@ -919,6 +1066,15 @@ function recordStage(track){
 }
 btnS.onclick=function(){recordStage(false);};
 btnT.onclick=function(){recordStage(true);};
+})();
+</script>
+<script>
+(function(){
+var tg=document.getElementById('navToggle'),nv=document.querySelector('.nav-tools');
+tg.onclick=function(){
+var c=nv.classList.toggle('closed');
+tg.innerHTML=(c?'家族':'收合')+' <span class="navArrow">◀</span>';
+};
 })();
 </script>
 </body></html>
