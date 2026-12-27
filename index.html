@@ -78,10 +78,21 @@ button:hover:not(:disabled){background:#c0c0c0;color:#000}
 [id]{scroll-margin-top:160px}
 .navArrow{color:#f33;font-size:18px;font-weight:900;text-shadow:0 0 8px rgba(255,51,51,.9);vertical-align:-2px}
 </style></head><body id="top">
-<!-- pet-city v65：收合旁邊加八區目錄導航小藥丸；原 v64：修cc4~cc7不能放大燈箱改事件委派；原 v63：最下面新增紫框高級版進階示範教學cc4~cc7可放大；原 v62：進階示範下方新增高級版指定動作紫框簡易/危險/自訂/隨機；原 v61：各框加邊框色壓暗淡底色照CC蒂芬妮框邏輯；原 v60：頁尾三連結改©2026 LUCIFFAR AI版權宣言加回最上面；原 v59：導覽列照批次開圖v23補齊八顆彩色藥丸加收合按鈕，併入v58圖片點放大；原 v58：展示圖點放大全螢幕燈箱cc1~cc3與a001/a002；原 v57：成品GIF展示下方新增蒂芬妮藍框進階示範教學cc1~cc3；原 v56：舞台GIF畫入灑貓草🌿粒子與台詞泡泡；原 v55：說明區下方新增淡藍框成品GIF展示img/a001.gif與a002.gif並排，修說明舊文案三速切換改背景切換；原 v54：錄GIF期間dt上限25ms修主角背景加速過頭，canvas加willReadFrequently消黃警告；原 v53：註解全部獨立一行，修 v52 殘留 mode/playing/seqs 宣告被註解吃掉；原 v52：2026-12-26 自 ptt-color-v60.html 抽離；v3 修 LED 按鈕被寵物按鈕綁定蓋掉；v2 補搬 LED，九張圖讀 img/ 資料夾 -->
+<script>
+// v68 圖路徑並存：為什麼這樣改：相對路徑優先抓不到自動換絕對路徑，本機開檔不用找圖放旁邊，怎麼測：本機開檔logo月亮cc圖bb圖全出來，網站上照舊
+document.addEventListener('error',function(e){
+ var tg=e.target;
+ if(tg&&tg.tagName=='IMG'&&!tg.dataset.fbk){
+  var s=tg.getAttribute('src')||'';
+  if(s.indexOf('img/')===0){tg.dataset.fbk='1';tg.src='https://luciffar.github.io/pet/'+s;}
+ }
+},true);
+</script>
+
+<!-- pet-city v75：GIF三顆說明行+FAQ保存資產與柴犬掰咖；原 v74：拿掉狗專用鏡像校正規格統一朝右；原 v73：精靈圖格子翻倍治糊＋三套Meta指令第一行8K超高畫質；原 v72：拿掉背景切換一律真三層＋說明修過期補導入美少女與高級版＋高級示範教學步驟；原 v71：點目錄藥丸自動收合家族廣告進場秀一次；原 v70：下載改程式抓圖叫存檔畫面跨站不開圖；原 v69：舞台加直接導入美少女跳區導覽改導入美少女導入區回舞台下載絕對網址；原 v68：圖路徑相對絕對並存自動切換；原 v67：最下面新增直接導入角色bb_1到bb_7點圖進場；原 v66：FAQ拿掉舊文案想玩三層速度按背景切換；原 v65：收合旁邊加八區目錄導航小藥丸；原 v64：修cc4~cc7不能放大燈箱改事件委派；原 v63：最下面新增紫框高級版進階示範教學cc4~cc7可放大；原 v62：進階示範下方新增高級版指定動作紫框簡易/危險/自訂/隨機；原 v61：各框加邊框色壓暗淡底色照CC蒂芬妮框邏輯；原 v60：頁尾三連結改©2026 LUCIFFAR AI版權宣言加回最上面；原 v59：導覽列照批次開圖v23補齊八顆彩色藥丸加收合按鈕，併入v58圖片點放大；原 v58：展示圖點放大全螢幕燈箱cc1~cc3與a001/a002；原 v57：成品GIF展示下方新增蒂芬妮藍框進階示範教學cc1~cc3；原 v56：舞台GIF畫入灑貓草🌿粒子與台詞泡泡；原 v55：說明區下方新增淡藍框成品GIF展示img/a001.gif與a002.gif並排，修說明舊文案三速切換改背景切換；原 v54：錄GIF期間dt上限25ms修主角背景加速過頭，canvas加willReadFrequently消黃警告；原 v53：註解全部獨立一行，修 v52 殘留 mode/playing/seqs 宣告被註解吃掉；原 v52：2026-12-26 自 ptt-color-v60.html 抽離；v3 修 LED 按鈕被寵物按鈕綁定蓋掉；v2 補搬 LED，九張圖讀 img/ 資料夾 -->
 <!-- v5 家族列：照遊戲廳 brand 結構，白+青，金線，左上 #top 回頂部 -->
 <header class="familybar">
-<a class="home" href="#top" aria-label="寵物無限城 Luciffar PetCity 回到頂部"><img src="img/logo.jpg" alt=""><span><span class="zh">寵物無限城</span><br><span class="en">Luciffar PetCity <span style="color:#8a9">v65</span></span></span></a>
+<a class="home" href="#top" aria-label="寵物無限城 Luciffar PetCity 回到頂部"><img src="img/logo.jpg" alt=""><span><span class="zh">寵物無限城</span><br><span class="en">Luciffar PetCity <span style="color:#8a9">v75</span></span></span></a>
 <button id="navToggle" type="button">收合 <span class="navArrow">◀</span></button>
 <!-- v65 目錄導航：為什麼這樣改：收合旁邊空位放八區小藥丸點了平滑捲動，收合只收家族列目錄留著，怎麼測：逐顆點跳到對應區不被導覽列擋住 -->
 <nav class="secnav" aria-label="本頁目錄">
@@ -93,6 +104,7 @@ button:hover:not(:disabled){background:#c0c0c0;color:#000}
 <a href="#secDemo" style="color:#0abab5;border-color:#0abab5">🎓 示範</a>
 <a href="#secAdv" style="color:#c44dff;border-color:#c44dff">⭐ 高級版</a>
 <a href="#secAdvDemo" style="color:#e0aaff;border-color:#e0aaff">🎓 高級示範</a>
+<a href="#secImport" style="color:#1dff5a;border-color:#1dff5a">🐰導入美少女</a>
 </nav>
 <!-- v59 導覽列補齊照批次開圖v23順序：本站🏰不加箭頭點了回頂部，EN連pet/en英文版之後做，怎麼測：八顆藥丸齊全點收合整排消失按鈕變家族再點展開 -->
 <nav class="nav-tools" aria-label="路西法家族工具站">
@@ -108,11 +120,11 @@ button:hover:not(:disabled){background:#c0c0c0;color:#000}
 </header>
 <div id="petBox" style="border:2px solid #0f0;background:#000;position:relative;overflow:hidden;font-family:monospace;color:#0f0">
 <div id="cmdBox" style="padding:6px;background:#050607;border-bottom:2px solid #0f0"><span style="color:#1dff5a">【<span id="petTitle">寵物無限城</span>】寵物陪伴：不能入口寬、出口窄，我們預設範圍直接開最大；寵物最重要的是陪伴。第一彈貓狗，之後更新更多寵物陪伴加入【寵物無限城】，還會追加台詞包，敬請期待！</span><br><button id="ledModeBtn">[標題列LED模式：單色呼吸]</button><button id="ledStopBtn">[標題列LED停止]</button><button id="ledSpeedBtn">[標題列LED速度：慢]</button><br><span style="color:#00e5ff">提示：某些動作可以自由組合，例如：彈跳球＋旋轉、飛行＋彩虹殘影＋分身；移動類「飛行／彈跳球／追滑鼠」三選一。</span><br>
-<button data-a="cat">[換貓]</button><button data-a="dog">[換狗]</button><button data-a="bgcat">[🌃九份夜景]</button><button data-a="bgdog">[🌳大安森林]</button><button data-a="loop">[順序播]</button><button data-a="ping">[來回播]</button><button data-a="pause">[暫停/繼續]</button><br>
+<button data-a="cat">[換貓]</button><button data-a="dog">[換狗]</button><button data-a="bgcat">[🌃九份夜景]</button><button data-a="bgdog">[🌳大安森林]</button><button data-a="loop">[順序播]</button><button data-a="ping">[來回播]</button><button data-a="pause">[暫停/繼續]</button><a href="#secImport" style="color:#1dff5a;font-weight:bold;text-decoration:none;margin-left:6px">[🐰直接導入美少女]</a><br>
 速度 <input type="range" id="spd" min="60" max="600" value="220"><span id="spdV">220</span>毫秒 活動範圍 <input type="range" id="rng" min="0" max="0" value="0"><span id="rngV">600</span>px<br>
 <button data-a="jump">[跳躍]</button><button data-a="fly">[飛行]</button><button data-a="bounce">[彈跳球]</button><button data-a="spin">[旋轉]</button><button data-a="tele">[瞬移]</button>
 <button data-a="big">[變大]</button><button data-a="small">[變小]</button><button data-a="clone">[分身]</button><button data-a="rainbow">[彩虹殘影]</button><button data-a="upside">[倒立走]</button>
-<button data-a="chase">[追滑鼠]</button><button data-a="talk">[點我說話]</button><button data-a="scare">[嚇一跳]</button><button data-a="reset">[回原點]</button><button data-a="wand">[逗貓棒🪶]</button><button data-a="catnip">[灑貓草🌿]</button><button id="crtBtn">[CRT掃描線📺]</button><span id="bgGroup" style="display:none;border:2px solid #ff0;padding:2px 4px;margin-left:4px"><button id="bgModeBtn2" style="color:#f00">[背景切換]</button><button id="myBgBtn" style="color:#c44dff">[我的背景]</button><button id="clearBgBtn" style="color:#ff6ec7">[清除自製背景]</button></span> <!-- v29 黃框包三顆 --> <button id="gifPetBtn" style="color:#0ff">[輸出透明寵物GIF]</button><button id="gifStageBtn" style="color:#ff9ec7">[舞台GIF全畫面]</button><button id="gifTrackBtn" style="color:#ffd700">[舞台GIF追蹤主角]</button><span id="gifMsg" style="color:#9f9"></span> <!-- v27 舞台雙按鈕，只限自製背景 -->
+<button data-a="chase">[追滑鼠]</button><button data-a="talk">[點我說話]</button><button data-a="scare">[嚇一跳]</button><button data-a="reset">[回原點]</button><button data-a="wand">[逗貓棒🪶]</button><button data-a="catnip">[灑貓草🌿]</button><button id="crtBtn">[CRT掃描線📺]</button><span id="bgGroup" style="display:none;border:2px solid #ff0;padding:2px 4px;margin-left:4px"><button id="myBgBtn" style="color:#c44dff">[我的背景]</button><button id="clearBgBtn" style="color:#ff6ec7">[清除自製背景]</button></span> <!-- v29 黃框包三顆 --> <button id="gifPetBtn" style="color:#0ff">[輸出透明寵物GIF]</button><button id="gifStageBtn" style="color:#ff9ec7">[舞台GIF全畫面]</button><button id="gifTrackBtn" style="color:#ffd700">[舞台GIF追蹤主角]</button><span id="gifMsg" style="color:#9f9"></span><br><span style="color:#9be7ff">輸出GIF就在上面三顆：透明寵物＝只有角色去背、舞台全畫面＝整個舞台錄下來、追蹤主角＝鏡頭跟著主角跑。</span> <!-- v27 舞台雙按鈕，只限自製背景 -->
 </div>
 <div id="stage" style="position:relative;overflow:hidden;height:360px;background:#000">
 <div id="bg0" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
@@ -176,6 +188,16 @@ var bgEls=[document.getElementById('bg0'),document.getElementById('bg1'),documen
 // v46 背景可選：bgScene 與 species 拆開，換寵物不換背景，背景按鈕獨立切換
 // 怎麼測：貓按大安森林背景換大安寵物還是貓，狗按九份夜景同理，樹冠上推跟著背景走
 var bgScene='cat';
+var imgBase='';
+(function(){
+ var probe=new Image();
+ probe.onerror=function(){
+  imgBase='https://luciffar.github.io/pet/';
+  if(!window.__customPet)pet.style.backgroundImage='url('+imgBase+'img/'+species+'-8frame.png)';
+  if(!window.__customBgActive)setBg();
+ };
+ probe.src='img/cat-8frame.png';
+})();
 var bgFiles={cat:['img/cat-bg-far.png','img/cat-bg-mid.png','img/cat-bg-near.png'],dog:['img/dog-bg-far.png','img/dog-bg-mid.png','img/dog-bg-near.png']};
 var bgStrips=bgEls.map(function(el){
  var strip=document.createElement('div');
@@ -199,7 +221,7 @@ function setBg(){window.__customBgActive=false;// v29 切回內建保留黃框�
  bgFiles[bgScene].forEach(function(file,i){
   for(var j=0;j<6;j++){
    var cell=bgStrips[i].children[j];
-   cell.style.backgroundImage='url('+file+')';
+   cell.style.backgroundImage='url('+imgBase+file+')';
    // v39 狗中景樹冠上緣平切：整層上推 106px 頂出框外，底部池塘被前景蓋住不影響
    cell.style.backgroundPosition=(bgScene=='dog'&&i==1)?'0 -106px':'0 0';
    // v20 換回內建還原鏡像與圖塊，重疊2px蓋細線
@@ -219,11 +241,11 @@ target={x:e.clientX-r.left-70,y:box.clientHeight-(e.clientY-r.top)-70};state='go
 if(on.catnip)for(var i=0;i<24;i++){var p=document.createElement('div');p.textContent='🌿';
 p.style.cssText='position:absolute;z-index:4;font-size:18px;left:'+(e.clientX-r.left+(Math.random()*120-60))+'px;top:'+(e.clientY-r.top-40-Math.random()*60)+'px;transition:all 1.2s;pointer-events:none';
 box.appendChild(p);(function(p){requestAnimationFrame(function(){p.style.transform='translateY(70px) rotate(160deg)';p.style.opacity=0;});setTimeout(function(){p.remove();},1300);})(p);}};
-document.querySelectorAll('#petBox button:not(#crtBtn):not(#bgModeBtn2):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(a!='wand'&&a!='catnip'&&a!='bgcat'&&a!='bgdog'){state='';target=null;}
-if(a=='cat'||a=='dog'){species=a;pet.style.backgroundImage='url(img/'+a+'-8frame.png)';clones.forEach(function(c){c.style.backgroundImage=pet.style.backgroundImage;});}
+document.querySelectorAll('#petBox button:not(#crtBtn):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(a!='wand'&&a!='catnip'&&a!='bgcat'&&a!='bgdog'){state='';target=null;}
+if(a=='cat'||a=='dog'){species=a;pet.style.backgroundImage='url('+imgBase+'img/'+a+'-8frame.png)';clones.forEach(function(c){c.style.backgroundImage=pet.style.backgroundImage;});}
 else if(a=='bgcat'||a=='bgdog'){bgScene=(a=='bgcat'?'cat':'dog');setBg();}
 else if(seqs[a])mode=a;else if(a=='pause')playing=!playing;
-else if(a=='talk')say();else if(a=='scare'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn):not(#bgModeBtn2):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(x){x.style.background='';});vy=9;vx=(Math.random()>.5?6:-6);say();}else if(a=='reset'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn):not(#bgModeBtn2):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(x){x.style.background='';});x=0;y=0;vx=1.4;vy=0;}else if(a=='jump')vy=9;else if(a=='tele'){x=Math.random()*Math.max(0,box.clientWidth-140*scale);y=Math.random()*Math.max(0,360-140*scale);}
+else if(a=='talk')say();else if(a=='scare'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(x){x.style.background='';});vy=9;vx=(Math.random()>.5?6:-6);say();}else if(a=='reset'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn):not(#myBgBtn):not(#clearBgBtn):not(#gifPetBtn):not(#gifStageBtn):not(#gifTrackBtn):not(#ledModeBtn):not(#ledStopBtn):not(#ledSpeedBtn)').forEach(function(x){x.style.background='';});x=0;y=0;vx=1.4;vy=0;}else if(a=='jump')vy=9;else if(a=='tele'){x=Math.random()*Math.max(0,box.clientWidth-140*scale);y=Math.random()*Math.max(0,360-140*scale);}
 else if(a=='big')scale=Math.min(2,scale+.25);else if(a=='small')scale=Math.max(.4,scale-.25);
 else{on[a]=!on[a];if(on[a]&&['fly','bounce','chase','wand','catnip'].includes(a))['fly','bounce','chase','wand','catnip'].forEach(function(k){if(k!=a){on[k]=false;document.querySelector('[data-a='+k+']').style.background='';}});b.style.background=on[a]?'#0f0':'';
 if(a=='clone'){clones.forEach(function(c){c.remove();});clones=[];
@@ -250,8 +272,8 @@ else if(on.bounce){x+=vx*2.5*mult;y+=vy*mult;vy-=.35*mult;if(y<0){y=0;vy=8;}}
 else{x+=vx*mult;y+=vy*mult;vy-=.5*mult;if(y<0){y=0;vy=0;}pet.style.opacity=1;}
 if(!on.chase){if(x>max||x<0)vx=-vx;}x=Math.max(0,Math.min(max,x));y=Math.max(0,Math.min(maxY,y));if(y>=maxY&&vy>0)vy=-Math.abs(vy);
 if(on.spin)rot+=6*mult;else if(state=='catnip')rot=Math.sin(t/280)*38;else rot=0;
-// v14 自訂寵物原圖朝右，不吃狗的鏡像校正
-var flip=vx<0?-1:1;if(species=='dog'&&!window.__customPet)flip*=-1;var up=on.upside?-1:1;
+// v74 規格統一：為什麼這樣改：狗圖已換朝右跟貓自製同一套，狗專用鏡像校正拿掉，怎麼測：換狗往右走朝右往左走翻面不倒著走
+var flip=vx<0?-1:1;var up=on.upside?-1:1;
 pet.style.left=x+'px';pet.style.bottom=(4+y)+'px';
 // v40 背景獨立捲，不綁寵物位置：遠5中12近25 px/秒，20秒換向，換向時以餘弦平滑減速加速
 // v50 錄GIF指定速度遠20中70近110，方向鎖主角反向，主角轉向背景跟著反
@@ -318,7 +340,7 @@ cats.forEach(function(c){
  });
  box.appendChild(row);
 });
-function tpl(d){return '畫一隻【'+d+'】\nQ版大頭短腿，側面全身\n橫排 4 格，4 格全部面朝右，不要轉身、不要正面\n像兔子一樣跳躍前進\n前腳兩隻動作完全一致同步，後腳兩隻動作完全一致同步\n前腳和後腳永遠相反：\n前腳向前伸，後腳向後蹬，身體拉長\n前腳向後收，後腳向前伸，身體縮起\n第1格：前腳向前伸、後腳向後蹬，身體拉長，騰空\n第2格：前腳向後收、後腳向前伸，身體縮起，落地蓄力\n第3格：前腳向前伸、後腳向後蹬，身體拉長，騰空\n第4格：前腳向後收、後腳向前伸，身體縮起，落地蓄力\n同一隻角色，每格大小一致，置中，腳底同一高度\n每格等寬，角色不要跨格\n純洋紅色背景 #FF00FF\n不要陰影、不要文字、不要邊框、不要格線';}
+function tpl(d){return '8K超高畫質、超高解析度、細節豐富、線條清晰銳利，不要模糊、不要低畫質\n畫一隻【'+d+'】\nQ版大頭短腿，側面全身\n橫排 4 格，4 格全部面朝右，不要轉身、不要正面\n像兔子一樣跳躍前進\n前腳兩隻動作完全一致同步，後腳兩隻動作完全一致同步\n前腳和後腳永遠相反：\n前腳向前伸，後腳向後蹬，身體拉長\n前腳向後收，後腳向前伸，身體縮起\n第1格：前腳向前伸、後腳向後蹬，身體拉長，騰空\n第2格：前腳向後收、後腳向前伸，身體縮起，落地蓄力\n第3格：前腳向前伸、後腳向後蹬，身體拉長，騰空\n第4格：前腳向後收、後腳向前伸，身體縮起，落地蓄力\n同一隻角色，每格大小一致，置中，腳底同一高度\n每格等寬，角色不要跨格\n純洋紅色背景 #FF00FF\n不要陰影、不要文字、不要邊框、不要格線';}
 function upd(){document.getElementById('petPrompt').value=tpl(desc.value.trim()||'在這裡寫你的寵物形容');}
 desc.oninput=upd;upd();
 document.getElementById('petClear').onclick=function(){desc.value='';upd();};
@@ -423,14 +445,15 @@ function process(img){
   frames.push({c:fc,x:bx0,y:by0,w:Math.max(1,bx1-bx0+1),h:Math.max(1,by1-by0+1)});
  }
  // 3 對齊：統一高度、腳底對齊、置中，拼成 4x2 精靈圖套現有動畫
+// v73 精靈圖翻倍：為什麼這樣改：每格140角色壓126放大三倍糊成像素，怎麼測：貼寵物圖按變大角色清楚不糊
  var maxH=Math.max.apply(null,frames.map(function(f){return f.h;}));
  var maxW=Math.max.apply(null,frames.map(function(f){return f.w;}));
- var sheet=document.createElement('canvas');sheet.width=560;sheet.height=280;
+ var sheet=document.createElement('canvas');sheet.width=1120;sheet.height=560;
  var sx=sheet.getContext('2d',{willReadFrequently:true});
  frames.forEach(function(f,k){
   // v12 寬高一起算，寬的格不再溢出漏隔壁格邊
-  var s=Math.min(126/maxH,132/maxW),dw=f.w*s,dh=f.h*s;
-  for(var row=0;row<2;row++)sx.drawImage(f.c,f.x,f.y,f.w,f.h,k*140+(140-dw)/2,row*140+(134-dh),dw,dh);
+  var s=Math.min(252/maxH,264/maxW),dw=f.w*s,dh=f.h*s;
+  for(var row=0;row<2;row++)sx.drawImage(f.c,f.x,f.y,f.w,f.h,k*280+(280-dw)/2,row*280+(268-dh),dw,dh);
  });
  var url=sheet.toDataURL('image/png');
  var pet=document.getElementById('pet');
@@ -463,8 +486,7 @@ function process(img){
 <div id="bgDrop" style="border:2px dashed #ff0;margin-top:8px;background:#1f1f00;padding:14px;text-align:center;color:#ff9;cursor:pointer"><span style="font-size:1.6em;font-weight:bold">④</span> 背景圖生好了？支援 Ctrl+V 直接貼圖，也可點上傳或拖放，程式智能判定切線分三層</div>
 <div style="color:#f66;font-size:14px">註：只有本站流程產出的 Meta AI 圖才能完整支援，其他圖片效果不佳。換回內建背景按上面的九份夜景／大安森林按鈕。</div>
 <input type="file" id="bgFile" accept="image/*" style="display:none">
-<div id="bgPrev" style="margin-top:6px"></div><button id="bgModeBtn" style="display:none;border:1px solid #ff0;color:#f00;font-size:18px;margin-top:6px">[背景切換]</button>
-<details><summary style="color:#888;cursor:pointer">「看組好的指令」(進階選項高手專用可細部修改新手可略過不看)</summary>
+<div id="bgPrev" style="margin-top:6px"></div><details><summary style="color:#888;cursor:pointer">「看組好的指令」(進階選項高手專用可細部修改新手可略過不看)</summary>
 <div id="bgAdv" style="color:#ccc;font-size:16px;margin:6px 0">
 <div>方向：<button id="bgOrient" style="border:1px solid #ff0;color:#ff9">[橫幅]</button></div>
 <div>景色：<span data-adv="水面倒影,天空之鏡,雨後彩虹,櫻花季,夜景燈火,夕陽,雲海"></span></div>
@@ -491,7 +513,7 @@ desc.oninput=upd;upd();
 var bag=[],mods=['夜景','夕陽','清晨雲海','櫻花季','雨後彩虹','黃昏燈火','晴空萬里','薄霧山嵐'];
 // v25 抽牌不重複+隨機時間天氣
 document.getElementById('bgRandom').onclick=function(){if(!bag.length){bag=spots.slice();for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t;}}var w=bag.pop();if(Math.random()<0.5){var m=mods[Math.floor(Math.random()*mods.length)];if(w.indexOf(m)<0)w=w+'，'+m;}desc.value=w;upd();};
-function tplTrue(d){return '畫一張'+orient+'圖，垂直分成三列，每列都是橫幅寬景，Q版插畫風，'+d+(extras.length?'，'+extras.join('，'):'')+'\n正面平視圖，像橫版捲軸遊戲的背景\n不要透視、不要消失點、不要俯視\n建築正面朝向觀眾，只看得到正面，看不到側牆和屋頂面\n道路水平延伸，不要斜向遠方\n第1列遠景：天空只佔上三分之一，遠景主體在列的中間，畫滿整列\n第2列中景：景點主體建築和樹木完整呈現，屋頂樹頂不要被切掉，建築上方和兩旁是純洋紅色 #FF00FF，不要桃紅不要粉紅，底部齊平列的下緣\n第3列近景：地面道路、欄杆、盆栽路燈，底部齊平列的下緣，上方是純洋紅色 #FF00FF，不要桃紅不要粉紅\n三列同一個畫風同一組顏色，不要文字不要人物不要邊框';}
+function tplTrue(d){return '8K超高畫質、超高解析度、細節豐富、線條清晰銳利，不要模糊、不要低畫質\n畫一張'+orient+'圖，垂直分成三列，每列都是橫幅寬景，Q版插畫風，'+d+(extras.length?'，'+extras.join('，'):'')+'\n正面平視圖，像橫版捲軸遊戲的背景\n不要透視、不要消失點、不要俯視\n建築正面朝向觀眾，只看得到正面，看不到側牆和屋頂面\n道路水平延伸，不要斜向遠方\n第1列遠景：天空只佔上三分之一，遠景主體在列的中間，畫滿整列\n第2列中景：景點主體建築和樹木完整呈現，屋頂樹頂不要被切掉，建築上方和兩旁是純洋紅色 #FF00FF，不要桃紅不要粉紅，底部齊平列的下緣\n第3列近景：地面道路、欄杆、盆栽路燈，底部齊平列的下緣，上方是純洋紅色 #FF00FF，不要桃紅不要粉紅\n三列同一個畫風同一組顏色，不要文字不要人物不要邊框';}
 document.getElementById('bgOrient').onclick=function(){orient=(orient=='橫幅'?'直式':'橫幅');this.textContent='['+orient+']';upd();};
 // v38 修：原本錯插寵物區腳本讀錯欄位，搬回背景區
 document.getElementById('bgCopyTrue').onclick=function(){
@@ -621,26 +643,15 @@ function applyTrue(img){
  return b;
 }
 function applyCustom(){
- // v45 單圖也能兩模式
- if(!customImg&&!trueImg)return;
- window.__customBgActive=true;
- document.getElementById('moon').style.display='none';
- var btn=document.getElementById('bgModeBtn'),btn2=document.getElementById('bgModeBtn2');
- // v29 黃框組出現
- btn.style.display='inline-block';document.getElementById('bgGroup').style.display='inline-block';
- btn.style.color=btn2.style.color='#f00';
- if(customMode=='whole'){applyWhole(customImg||trueImg);btn.textContent=btn2.textContent='[背景切換：現在整張]';
-  document.getElementById('bgPrev').innerHTML='<span style="color:#9f9">背景換好了！整張不切，往上看。按背景切換可換三層版（要用②複製指令生的三列洋紅圖）。</span>';}
- else if(customMode=='true'){var tb=applyTrue(trueImg||customImg);btn.textContent=btn2.textContent='[背景切換：現在三層]';btn.style.color=btn2.style.color='#c44dff';
-  document.getElementById('bgPrev').innerHTML='<span style="color:#e0aaff">三層模式！三列切線判定在 '+(tb[1]*100).toFixed(0)+'% 和 '+(tb[2]*100).toFixed(0)+'%，去背真疊三層。再按切回整張。</span>';}
- // v44 假三速退場
- else{applyWhole(customImg||trueImg);}
+// v72 背景一律真三層：為什麼這樣改：現在背景全是三列洋紅圖整張模式只會貼出洋紅帶，怎麼測：貼三列圖或重開站舊存檔自動切三層去背舞台無洋紅帶
+if(!customImg&&!trueImg)return;
+window.__customBgActive=true;
+document.getElementById('moon').style.display='none';
+document.getElementById('bgGroup').style.display='inline-block';
+customMode='true';
+var tb=applyTrue(trueImg||customImg);
+document.getElementById('bgPrev').innerHTML='<span style="color:#e0aaff">三層模式！三列切線判定在 '+(tb[1]*100).toFixed(0)+'% 和 '+(tb[2]*100).toFixed(0)+'%，去背真疊三層。</span>';
 }
-document.getElementById('bgModeBtn').onclick=document.getElementById('bgModeBtn2').onclick=function(){
- // v45 整張↔三層，單圖共用不擋
- customMode=(customMode=='true'?'whole':'true');
- try{localStorage.setItem('petCityBgMode',customMode);}catch(e){}applyCustom();};
-
 function saveCustom(img){try{var sc=Math.min(1,1440/img.naturalWidth);var c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,c.width,c.height);localStorage.setItem('petCityBg',c.toDataURL('image/jpeg',0.85));localStorage.setItem('petCityBgMode',customMode);}catch(e){}}
 function saveTrue(img){try{var sc=Math.min(1,1280/img.naturalWidth);var c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,c.width,c.height);localStorage.setItem('petCityBgTrue',c.toDataURL('image/jpeg',0.9));localStorage.setItem('petCityBgMode',customMode);}catch(e){}}
 function restoreCustom(){try{var d=localStorage.getItem('petCityBg'),dt=localStorage.getItem('petCityBgTrue');
@@ -652,7 +663,7 @@ function restoreCustom(){try{var d=localStorage.getItem('petCityBg'),dt=localSto
  if(dt){var img2=new Image();img2.onload=function(){trueImg=img2;done();};img2.onerror=done;img2.src=dt;}
  return true;}catch(e){return false;}}
 document.getElementById('myBgBtn').onclick=function(){if(customImg||trueImg)applyCustom();else restoreCustom();};
-document.getElementById('clearBgBtn').onclick=function(){try{localStorage.removeItem('petCityBg');localStorage.removeItem('petCityBgTrue');localStorage.removeItem('petCityBgMode');}catch(e){}customImg=null;trueImg=null;customMode='whole';document.getElementById('bgGroup').style.display='none';document.getElementById('bgModeBtn').style.display='none';document.getElementById('bgPrev').innerHTML='<span style="color:#ff6ec7">自製背景清除了，回到內建。</span>';if(window.setBg)setBg();};
+document.getElementById('clearBgBtn').onclick=function(){try{localStorage.removeItem('petCityBg');localStorage.removeItem('petCityBgTrue');localStorage.removeItem('petCityBgMode');}catch(e){}customImg=null;trueImg=null;customMode='whole';document.getElementById('bgGroup').style.display='none';document.getElementById('bgPrev').innerHTML='<span style="color:#ff6ec7">自製背景清除了，回到內建。</span>';if(window.setBg)setBg();};
 // v37 復原上一張：換背景前先留一份
 var prevBgState=null;
 function snapshotBg(){prevBgState={customImg:customImg,trueImg:trueImg,mode:customMode};}
@@ -698,7 +709,7 @@ restoreCustom();
 <div id="secHelp" style="border:2px solid #ff2e88;margin-top:12px;background:#260a18;padding:10px 12px;font-family:monospace;line-height:1.7;font-size:19px">
 <div style="color:#ff2e88;font-weight:bold;font-size:22px">【寵物無限城說明】</div>
 <div style="color:#fff3a0">Q：寵物無限城是什麼？</div>
-<div style="color:#d8b4fe">A：路西法的貓狗寵物陪伴網站，寵物最重要的是陪伴。九份夜景、大安森林等台灣景點陸續新增，寵物在城裡跑跳飛行。</div>
+<div style="color:#d8b4fe">A：路西法的貓狗寵物陪伴網站，也能導入美少女一起陪跑，寵物最重要的是陪伴。九份夜景、大安森林等台灣景點陸續新增，寵物在城裡跑跳飛行。</div>
 <div style="color:#fff3a0">Q：怎麼玩？</div>
 <div style="color:#d8b4fe">A：換貓換狗、換背景，動作可以自由組合，例如彈跳球＋旋轉、飛行＋彩虹殘影＋分身；點寵物會說話，逗貓棒與灑貓草開啟後點舞台互動。</div>
 <div style="color:#fff3a0">Q：路西法寵物是寵物無限城嗎？</div>
@@ -708,9 +719,17 @@ restoreCustom();
 <div style="color:#fff3a0">Q：自製寵物怎麼玩？</div>
 <div style="color:#d8b4fe">A：不用管寫了啥，照順序點就對了。<span style="font-size:1.6em;font-weight:bold">①</span>拼形容或按隨機 → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span>圖貼回來，自動去背進城。</div>
 <div style="color:#fff3a0">Q：自製背景怎麼玩？</div>
-<div style="color:#d8b4fe">A：一樣照順序點。不用只選按鈕，世界景點、幻想世界自己打都可以，例如自由女神像＋周邊、天空之城。<span style="font-size:1.6em;font-weight:bold">①</span>選景點或按隨機景點（全台103個） → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span>圖貼回來，自動上牆保存，下次開站還在。想玩三層速度按背景切換。</div>
+<div style="color:#d8b4fe">A：一樣照順序點。不用只選按鈕，世界景點、幻想世界自己打都可以，例如自由女神像＋周邊、天空之城。<span style="font-size:1.6em;font-weight:bold">①</span>選景點或按隨機景點（全台103個） → <span style="font-size:1.6em;font-weight:bold">②</span>複製指令 → <span style="font-size:1.6em;font-weight:bold">③</span>去 Meta AI 貼上送出 → <span style="font-size:1.6em;font-weight:bold">④</span>圖貼回來，自動切三層去背上牆保存，下次開站還在。</div>
+<div style="color:#fff3a0">Q：我做的寵物怎麼保存？</div>
+<div style="color:#d8b4fe">A：AI 產出的角色圖、背景圖自己保管好，那才是你的資產，隨時回本站貼回來就能調整、重新輸出 GIF。GIF 檔案很大，不一定要全部保留，留原圖就好，要幾張再輸出幾張。</div>
+<div style="color:#fff3a0">Q：柴犬為什麼掰咖？</div>
+<div style="color:#d8b4fe">A：因為 AI 不懂狗怎麼走路。它沒有骨架、也分不清四隻腳誰是誰，後腳最容易畫殘。我們試了很多次，決定保留笑點，掰咖柴犬是本站吉祥物。</div>
 <div style="color:#fff3a0">Q：貼圖沒反應怎麼辦？</div>
-<div style="color:#d8b4fe">A：寵物圖要是洋紅底4格、背景圖要是橫幅寬景，程式會自己判定是寵物還是背景。判定不了會跳提示，照<span style="font-size:1.6em;font-weight:bold">①</span><span style="font-size:1.6em;font-weight:bold">②</span><span style="font-size:1.6em;font-weight:bold">③</span><span style="font-size:1.6em;font-weight:bold">④</span>用本站流程重生一張再貼。</div>
+<div style="color:#d8b4fe">A：寵物圖要是洋紅底4格、背景圖要是三列洋紅圖，程式會自己判定是寵物還是背景。判定不了會跳提示，照<span style="font-size:1.6em;font-weight:bold">①</span><span style="font-size:1.6em;font-weight:bold">②</span><span style="font-size:1.6em;font-weight:bold">③</span><span style="font-size:1.6em;font-weight:bold">④</span>用本站流程重生一張再貼。</div>
+<div style="color:#fff3a0">Q：導入美少女怎麼玩？</div>
+<div style="color:#d8b4fe">A：不想自己生圖就用現成的。點最上面🐰導入美少女（或舞台的🐰直接導入美少女），點喜歡的圖直接進場陪跑；[放大]看大圖、[下載]存回自己電腦，看完按⬆回舞台。</div>
+<div style="color:#fff3a0">Q：高級版是什麼？</div>
+<div style="color:#d8b4fe">A：指定寵物做動作的進階玩法，完全解放但可能生出五隻腳。先看高級示範再玩，不能接受就用普通版，安全。</div>
 </div>
 <!-- v55 成品GIF展示：為什麼這樣改：說明區下方淡藍框左右並排a001/a002，相對路徑img/避免/pet/子路徑破圖，怎麼測：捲到說明區下方兩張GIF並排播放，手機上下排 -->
 <div id="secGif" style="margin-top:12px;border:2px solid #7ec8f7;border-radius:10px;padding:12px;background:#0a1a2a">
@@ -772,7 +791,7 @@ var cur={act:safe[0],kind:'safe'};
 var custom=document.getElementById('advCustom');
 function tpl(){
  var d=document.getElementById('petDesc').value.trim()||'在上面【創造你的寵物】先拼好你的寵物形容';
- var head='參考我附上的原寵物圖，同一隻角色、同服裝同配件，只換動作\n畫一隻【'+d+'】\nQ版大頭短腿，側面全身\n橫排 4 格，4 格全部面朝右，不要轉身、不要正面\n';
+ var head='8K超高畫質、超高解析度、細節豐富、線條清晰銳利，不要模糊、不要低畫質\n參考我附上的原寵物圖，同一隻角色、同服裝同配件，只換動作\n畫一隻【'+d+'】\nQ版大頭短腿，側面全身\n橫排 4 格，4 格全部面朝右，不要轉身、不要正面\n';
  var body;
  if(cur.kind=='safe'){
   body='站在原地，手腳完全不動，只動頭／耳朵／尾巴／嘴巴／肚子\n動作：【'+cur.act+'】\n4 格是這個小動作的連續變化：第1格起始、第2格進行、第3格最明顯、第4格回到起始\n';
@@ -824,14 +843,80 @@ mark();upd();
 </script>
 <!-- v63 高級版進階示範教學：為什麼這樣改：最下面一區紫框配高級版，cc4~cc7四圖橫排可點放大，怎麼測：捲到底四圖並排文案正確點圖放大手機兩排 -->
 <div id="secAdvDemo" style="margin-top:12px;border:3px solid #c44dff;border-radius:10px;padding:12px;background:#1e0a2a">
-<div style="color:#e0aaff;font-size:1.3em;font-weight:bold;text-align:center;margin-bottom:10px">進階示範教學：【創造你的寵物・高級版】指定動作，完全解放</div>
+<div style="color:#e0aaff;font-size:1.3em;font-weight:bold;text-align:center;margin-bottom:10px">進階示範教學：高級版怎麼玩</div>
+<div style="color:#f3e8ff;font-size:1.1em;line-height:1.7;margin-bottom:10px">步驟：<span style="font-size:1.4em;font-weight:bold">①</span>先在【創造你的寵物】拼好你的寵物 → <span style="font-size:1.4em;font-weight:bold">②</span>到高級版選動作、複製指令 → <span style="font-size:1.4em;font-weight:bold">③</span>去 Meta AI 先貼原寵物圖、再貼指令（順序不能反，不然換一隻）→ <span style="font-size:1.4em;font-weight:bold">④</span>生好的圖 Ctrl+V 貼回來進城。<a href="#secAdv" style="color:#e0aaff">[⬆ 回高級版]</a></div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;text-align:center">
-<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc4.png" alt="進階示範站在原地，手腳完全不動，只動頭" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">④</span> 站在原地，手腳完全不動，只動頭</div></div>
-<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc5.png" alt="進階示範跳舞" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑤</span> 跳舞</div></div>
-<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc6.png" alt="進階示範跳舞結果" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑥</span> 跳舞結果</div></div>
-<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc7.png" alt="進階示範游泳" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑦</span> 游泳</div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc4.png" alt="進階示範站在原地，手腳完全不動，只動頭" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">④</span> 安全範例：站在原地，手腳完全不動，只動頭</div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc5.png" alt="進階示範跳舞" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑤</span> 跳舞指令怎麼下</div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc6.png" alt="進階示範跳舞結果" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑥</span> 跳舞結果長這樣</div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/cc7.png" alt="進階示範游泳" loading="lazy" class="zoomable" style="width:100%;border-radius:8px;cursor:zoom-in"><div style="color:#f3e8ff;font-size:1.1em;font-weight:bold;margin-top:6px"><span style="font-size:1.4em">⑦</span> 游泳這種危險動作的結果</div></div>
 </div>
 </div>
+<!-- v67 直接導入角色：為什麼這樣改：bb洋紅4格圖點圖走貼圖同一套判定去背切格叫進場免下載免貼，怎麼測：網站上點任一張角色進舞台並捲回頂部，放大下載按鈕各自正確，本機開檔抓不到圖出提示 -->
+<div id="secImport" style="margin-top:12px;border:3px solid #1dff5a;border-radius:10px;padding:12px;background:#06260f">
+<div style="color:#1dff5a;font-size:1.3em;font-weight:bold;text-align:center">【直接導入角色】點圖直接叫進場</div>
+<div style="color:#d6ffe0;text-align:center;margin:6px 0 10px">不用下載、不用複製貼上，點圖就換角色，跟按貓／狗一樣。</div>
+<div style="text-align:center;margin-bottom:10px"><a href="#top" style="color:#1dff5a;font-weight:bold;text-decoration:none;border:1px solid #1dff5a;border-radius:999px;padding:5px 14px">🏰 回舞台</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;text-align:center">
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/bb_1.jpg" class="bbPet" alt="直接導入角色1" loading="lazy" title="點圖直接叫進場" style="width:100%;border-radius:8px;cursor:pointer"><div style="margin-top:6px"><span style="color:#d6ffe0;font-size:1.1em;font-weight:bold"><span style="font-size:1.4em">①</span></span> <button type="button" class="bbZoom" data-src="img/bb_1.jpg" style="color:#1dff5a">[🔍放大]</button> <a href="https://luciffar.github.io/pet/img/bb_1.jpg" download class="bbDl" style="color:#1dff5a;text-decoration:none">[⬇下載]</a></div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/bb_2.jpg" class="bbPet" alt="直接導入角色2" loading="lazy" title="點圖直接叫進場" style="width:100%;border-radius:8px;cursor:pointer"><div style="margin-top:6px"><span style="color:#d6ffe0;font-size:1.1em;font-weight:bold"><span style="font-size:1.4em">②</span></span> <button type="button" class="bbZoom" data-src="img/bb_2.jpg" style="color:#1dff5a">[🔍放大]</button> <a href="https://luciffar.github.io/pet/img/bb_2.jpg" download class="bbDl" style="color:#1dff5a;text-decoration:none">[⬇下載]</a></div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/bb_3.jpg" class="bbPet" alt="直接導入角色3" loading="lazy" title="點圖直接叫進場" style="width:100%;border-radius:8px;cursor:pointer"><div style="margin-top:6px"><span style="color:#d6ffe0;font-size:1.1em;font-weight:bold"><span style="font-size:1.4em">③</span></span> <button type="button" class="bbZoom" data-src="img/bb_3.jpg" style="color:#1dff5a">[🔍放大]</button> <a href="https://luciffar.github.io/pet/img/bb_3.jpg" download class="bbDl" style="color:#1dff5a;text-decoration:none">[⬇下載]</a></div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/bb_4.jpg" class="bbPet" alt="直接導入角色4" loading="lazy" title="點圖直接叫進場" style="width:100%;border-radius:8px;cursor:pointer"><div style="margin-top:6px"><span style="color:#d6ffe0;font-size:1.1em;font-weight:bold"><span style="font-size:1.4em">④</span></span> <button type="button" class="bbZoom" data-src="img/bb_4.jpg" style="color:#1dff5a">[🔍放大]</button> <a href="https://luciffar.github.io/pet/img/bb_4.jpg" download class="bbDl" style="color:#1dff5a;text-decoration:none">[⬇下載]</a></div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/bb_5.jpg" class="bbPet" alt="直接導入角色5" loading="lazy" title="點圖直接叫進場" style="width:100%;border-radius:8px;cursor:pointer"><div style="margin-top:6px"><span style="color:#d6ffe0;font-size:1.1em;font-weight:bold"><span style="font-size:1.4em">⑤</span></span> <button type="button" class="bbZoom" data-src="img/bb_5.jpg" style="color:#1dff5a">[🔍放大]</button> <a href="https://luciffar.github.io/pet/img/bb_5.jpg" download class="bbDl" style="color:#1dff5a;text-decoration:none">[⬇下載]</a></div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/bb_6.jpg" class="bbPet" alt="直接導入角色6" loading="lazy" title="點圖直接叫進場" style="width:100%;border-radius:8px;cursor:pointer"><div style="margin-top:6px"><span style="color:#d6ffe0;font-size:1.1em;font-weight:bold"><span style="font-size:1.4em">⑥</span></span> <button type="button" class="bbZoom" data-src="img/bb_6.jpg" style="color:#1dff5a">[🔍放大]</button> <a href="https://luciffar.github.io/pet/img/bb_6.jpg" download class="bbDl" style="color:#1dff5a;text-decoration:none">[⬇下載]</a></div></div>
+<div style="flex:1 1 220px;max-width:24%;min-width:200px"><img src="img/bb_7.jpg" class="bbPet" alt="直接導入角色7" loading="lazy" title="點圖直接叫進場" style="width:100%;border-radius:8px;cursor:pointer"><div style="margin-top:6px"><span style="color:#d6ffe0;font-size:1.1em;font-weight:bold"><span style="font-size:1.4em">⑦</span></span> <button type="button" class="bbZoom" data-src="img/bb_7.jpg" style="color:#1dff5a">[🔍放大]</button> <a href="https://luciffar.github.io/pet/img/bb_7.jpg" download class="bbDl" style="color:#1dff5a;text-decoration:none">[⬇下載]</a></div></div>
+</div>
+</div>
+<script>
+(function(){
+document.addEventListener('click',function(e){
+ var tg=e.target;
+ if(tg.classList&&tg.classList.contains('bbDl')){
+  e.preventDefault();
+  var url=tg.getAttribute('href');
+  var name=url.split('/').pop();
+  fetch(url).then(function(r){
+   if(!r.ok)throw new Error('bad');
+   return r.blob();
+  }).then(function(b){
+   var a=document.createElement('a');
+   a.href=URL.createObjectURL(b);
+   a.download=name;
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+   setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  }).catch(function(){
+   window.open(url,'_blank');
+  });
+  return;
+ }
+ if(tg.classList&&tg.classList.contains('bbZoom')){
+  var zb=document.getElementById('zoomBox'),zi=document.getElementById('zoomImg');
+  zi.src=tg.dataset.src;zb.style.display='flex';return;
+ }
+ if(!(tg.classList&&tg.classList.contains('bbPet')))return;
+ var src=tg.getAttribute('src');
+ fetch(src).then(function(r){
+  if(!r.ok)throw new Error('bad');
+  return r.blob();
+ }).then(function(b){
+  window.__petLoad(b);
+  window.scrollTo({top:0,behavior:'smooth'});
+ }).catch(function(){
+  return fetch('https://luciffar.github.io/pet/'+src).then(function(r){
+   if(!r.ok)throw new Error('bad');
+   return r.blob();
+  }).then(function(b){
+   window.__petLoad(b);
+   window.scrollTo({top:0,behavior:'smooth'});
+  });
+ }).catch(function(){
+  if(window.__toast)window.__toast('這張圖抓不到，請檢查網路，或下載再貼上。','#ff9');
+ });
+});
+})();
+</script>
 <!-- v60 頁尾改版權宣言：為什麼這樣改：三連結與導覽列重複拿掉，換品牌版權加回最上面，怎麼測：捲到底三行置中點回最上面跳回頂部 -->
 <div style="margin-top:12px;border-top:1px solid #f0c040;padding:14px 8px;background:#050607;text-align:center;font-family:monospace">
 <div style="color:#f0c040;font-size:20px;font-weight:bold">© 2026 LUCIFFAR AI. All rights reserved.</div>
@@ -1075,9 +1160,11 @@ tg.onclick=function(){
 var c=nv.classList.toggle('closed');
 tg.innerHTML=(c?'家族':'收合')+' <span class="navArrow">◀</span>';
 };
+document.querySelector('.secnav').addEventListener('click',function(e){
+if(e.target.tagName!='A')return;
+nv.classList.add('closed');
+tg.innerHTML='家族 <span class="navArrow">◀</span>';
+});
 })();
 </script>
-<!-- Cloudflare Web Analytics -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b78ad6f5d2964ea395559364d6f6c742"}'></script>
-<!-- End Cloudflare Web Analytics -->
 </body></html>
